@@ -100,7 +100,7 @@ public class RedAllianceTeleop extends OpMode {
         transferSubsystem = new TransferSubsystem(this);
         shooterSubsystem = new ShooterSubsystem(this);
 
-//        autoFlowerIntake = new AutoFlowerIntake(intakeSubsystem, storageSubsystem, pivotSubsystem, gamepad1);
+        autoFlowerIntake = new AutoFlowerIntake(intakeSubsystem, transferSubsystem, pivotSubsystem, gamepad1);
         autoIntake = new AutoIntake(intakeSubsystem, transferSubsystem, gamepad1);
 //        autoScore = new AutoScore(mecanumDriveSubsystem, storageSubsystem, shooterSubsystem, limelight, gamepad1);
 //        panicResetRotation = new PanicResetRotation(gamepad1);
@@ -150,13 +150,11 @@ public class RedAllianceTeleop extends OpMode {
 //        brakeCommand.operate();
 //        pivotCommand.operate(gamepad2);
         manualIntakeCommand.operate();
-        manualShootCommand.operate();
-        manualScoreCommand.operate();
+        manualScoreCommand.operate(telemetry);
         manualTransferCommand.operate();
         intakeSubsystem.update();
         pivotSubsystem.update();
         transferSubsystem.update();
-        shooterSubsystem.update();
 //        mecanumDriveSubsystem.updateBrake();
     }
 

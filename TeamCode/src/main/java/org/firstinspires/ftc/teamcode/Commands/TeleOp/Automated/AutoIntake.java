@@ -18,12 +18,18 @@ public class AutoIntake {
 
     public void operate() {
         if (gamepad.left_trigger_pressed) {
-            intakeSubsystem.requestPower(0.9);
+            intakeSubsystem.requestPower(0.75);
 
             transferSubsystem.requestBottomHarvester(1);
 //            if (!transferSubsystem.beamBroken()) {
-                transferSubsystem.requestTopHarvester(.5);
+                transferSubsystem.requestTopHarvester(.4);
 //            }
+        }
+        else if (gamepad.a) {
+            intakeSubsystem.requestPower(.75);
+        }
+        else if (gamepad.dpad_down) {
+            intakeSubsystem.requestPower(-1);
         }
     }
     public void shutdown() {

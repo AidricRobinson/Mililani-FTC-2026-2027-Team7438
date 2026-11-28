@@ -17,8 +17,12 @@ public class ManualIntakeCommand {
             intakeSubsystem.requestPower(-.75); // Test input value
         }
         else if (gamepad.a) {
-            intakeSubsystem.requestPower(.25); // Test input value
+            intakeSubsystem.requestPower(.4); // Test input value
         }
+        else if (gamepad.left_bumper || gamepad.right_trigger_pressed) {
+            intakeSubsystem.requestPower(.75);
+        }
+
     }
     public void shutdown() {
         intakeSubsystem.shutdown();

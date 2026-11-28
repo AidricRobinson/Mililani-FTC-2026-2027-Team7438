@@ -71,9 +71,9 @@ public class MecanumDriveSubsystem {
    }
    public void operate(Gamepad gamepad, Telemetry telemetry, String alliance, PinpointLocalizer pinpointLocalizer) {
 
-        telemetry.addData("Pose X: ", pinpointLocalizer.getX());
-        telemetry.addData("Pose Y: ", pinpointLocalizer.getY());
-        telemetry.addData("Rotation: ", pinpointLocalizer.getHeading());
+//        telemetry.addData("Pose X: ", pinpointLocalizer.getX());
+//        telemetry.addData("Pose Y: ", pinpointLocalizer.getY());
+//        telemetry.addData("Rotation: ", pinpointLocalizer.getHeading());
 
        telemetry.update();
        heading = pinpointLocalizer.getHeadingRadians();
@@ -111,10 +111,10 @@ public class MecanumDriveSubsystem {
 //        }
 
        //Field oriented version
-       double lf = (rotY + rotX - rx) / denominator;
-       double lb = (rotY - rotX - rx) / denominator;
-       double rf = (rotY - rotX + rx) / denominator;
-       double rb = (rotY + rotX + rx) / denominator;
+       double lf = (-rotY + rotX + rx) / denominator;
+       double lb = (-rotY - rotX + rx) / denominator;
+       double rf = (-rotY - rotX - rx) / denominator;
+       double rb = (-rotY + rotX - rx) / denominator;
        if (gamepad.right_trigger_pressed) {
            leftFront.setPower(lf * 0.4);
            leftBack.setPower(lb * 0.4);

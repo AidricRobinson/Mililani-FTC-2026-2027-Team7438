@@ -92,7 +92,7 @@ public class TestTeleOp extends OpMode {
 
 //        testStorageCommand = new TestStorageCommand(storageSubsystem, gamepad2);
         testTransferCommand = new TestTransferCommand(transferSubsystem, gamepad1);
-//        testFlywheelPID = new TestFlywheelPID(shooterSubsystem, gamepad1);
+        testFlywheelPID = new TestFlywheelPID(shooterSubsystem, gamepad1);
         testFlowerArm = new TestFlowerArm(pivotSubsystem, gamepad2);
 //        storageSubsystem = new StorageSubsystem(this) ;
 
@@ -113,24 +113,24 @@ public class TestTeleOp extends OpMode {
         pinpointLocalizer.update();
 
 //        Localization.setPose2d(pinpointLocalizer.getX(), pinpointLocalizer.getY());
-        testIntakeCommand.operate(this.telemetry);
-        fullShooterCommand.operate();
-//        testStorageCommand.operate();
-        testTransferCommand.operate();
-        testFlowerArm.operate();
+//        testIntakeCommand.operate(this.telemetry);
+//        fullShooterCommand.operate(telemetry); // keof uoiwajfoi[jfoip hw
+//        testStorageCommand.operate();  // keof uoiwajfoi[jfoip hw
+//        testTransferCommand.operate();// keof uoiwajfoi[jfoip hw
+//        testFlowerArm.operate();// keof uoiwajfoi[jfoip hw
 //        intakeCommand.operate(gamepad1);
-        mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer);
+//        mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer); // keof uoiwajfoi[jfoip hw
 //        storageCommand.operate(gamepad1);
 //        autoAlignCommand.operate(Constants.PinpointConstants.redAlliance, pinpointLocalizer, alignkP, alignkFF);
 //        telemetry.addData("Align kP: ", alignkP);
 //        telemetry.addData("Align kFF: ", alignkFF);
-//        testFlywheelPID.operate(telemetry);
+        testFlywheelPID.operate(telemetry);
 //        storageSubsystem.update();
 //        transferSubsystem.update();
 //        shooterSubsystem.update();
 //        intakeSubsystem.update();
 
-        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
+//        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
 
         telemetry.update();
     }

@@ -27,6 +27,7 @@ public class SpeedPIDController {
         return error;
     }
     public double getOutput() {
+        error = setPoint - processVariable;
         output = kP * error + kFF * setPoint;
         output = Math.min(1, output);
         return output;

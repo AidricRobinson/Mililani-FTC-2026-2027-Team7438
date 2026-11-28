@@ -20,10 +20,13 @@ public class ManualShootCommand {
     }
     public void operate() {
         if (gamepad.y) {
-            shooterSubsystem.requestPower(1);
+            shooterSubsystem.setPower(.325);
         }
         else if (gamepad.dpad_up || gamepad.right_trigger_pressed) {
-            shooterSubsystem.requestPower(-1);
+            shooterSubsystem.setPower(-1);
+        }
+        else {
+            shooterSubsystem.shutdown();
         }
     }
     public void shutdown() {

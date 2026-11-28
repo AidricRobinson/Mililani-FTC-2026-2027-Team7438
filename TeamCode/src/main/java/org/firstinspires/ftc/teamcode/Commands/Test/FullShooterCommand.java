@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Commands.Test;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 
 public class FullShooterCommand {
@@ -14,7 +15,7 @@ public class FullShooterCommand {
         shooterSubsystem.setTestPower(0.5);
     }
 
-    public void operate(){
+    public void operate(Telemetry telemetry){
 //        if(gamepad.y) {
 //            shooterSubsystem.increasePower(0.1);
 //        }
@@ -43,20 +44,22 @@ public class FullShooterCommand {
 //            shutdown();
 //        }
         if (gamepad.left_bumper) {
-            shooterSubsystem.setPower(.45);
-//            shooterSubsystem.setRPM(2500); // for testing rpms
+            shooterSubsystem.setPower(.25);
+//            shooterSubsystem.setRPM(1500); // for testing rpms
         }
         else if (gamepad.right_bumper) {
-            shooterSubsystem.setPower(.55);
-//            shooterSubsystem.setRPM(2500); // for testing rpms
+            shooterSubsystem.setPower(.275);
+//            shooterSubsystem.setRPM(1700); // for testing rpms
         }
         else if (gamepad.left_trigger_pressed) {
-            shooterSubsystem.setPower(.6);
-//            shooterSubsystem.setRPM(2500); // for testing rpms
+            shooterSubsystem.setRPM(1700);
+//            shooterSubsystem.setRPM(1900); // for testing rpms
         }
         else if (gamepad.right_trigger_pressed){
-            shooterSubsystem.setPower(.65);
-//            shooterSubsystem.setRPM(2500); // for testing rpms
+//            shooterSubsystem.setPower(.325);
+            shooterSubsystem.setRPM(1800); // for testing rpms
+            telemetry.addData("RPM: ", shooterSubsystem.getRPM());
+            telemetry.update();
         }
         else {
             shooterSubsystem.shutdown();

@@ -29,7 +29,7 @@ public class PivotSubsystem {
     }
     public void setPivotDown() {
         setLeftPosition(1);
-        setRightPosition(0);
+        setRightPosition(0.2);
     }
     public void shutdown(){
         servoL.setPosition(0);

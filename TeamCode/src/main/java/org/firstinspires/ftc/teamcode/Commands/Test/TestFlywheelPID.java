@@ -20,15 +20,16 @@ public class TestFlywheelPID {
     }
 
     public void operate(Telemetry telemetry) {
-        pidController.setProcessVariable(2500);
+        pidController.createSetPoint(1500);
         pidController.setProcessVariable(shooterSubsystem.getRPM());
         if (gamepad.x) {
+//            shooterSubsystem.setPower(pidController.getOutput());
             shooterSubsystem.setPower(pidController.getOutput());
         }
         else {
             shooterSubsystem.shutdown();
         }
-        telemetry.addData("SetPoint: ", 2500);
+        telemetry.addData("SetPoint: ", 1500);
         telemetry.addData("RPM: ", shooterSubsystem.getRPM());
         telemetry.addData("Error: ", pidController.getError());
         telemetry.addData("Output: ", pidController.getOutput());

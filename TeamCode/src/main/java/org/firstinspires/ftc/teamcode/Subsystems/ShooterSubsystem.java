@@ -96,17 +96,16 @@ public class ShooterSubsystem {
         rightFlywheel.setPower(requestedPower);
         requestedPower = 0;
 
-        lastPosition = currentPosition;
-        currentPosition = getLeftCP();
+
 
     }
 
     public double getRPM() {
-        return getLeftVelocity() / 28 * 60;
+        return getLeftVelocity() * 60 /28;
     }
     public void setRPM(double rpm) {
         leftFlywheel.setVelocity(rpm * 28 / 60);
-        rightFlywheel.setVelocity(rpm * 28 / 6);
+        rightFlywheel.setVelocity(rpm * 28 / 60);
     }
 
 

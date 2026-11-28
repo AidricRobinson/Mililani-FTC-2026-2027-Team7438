@@ -57,7 +57,7 @@ public class Constants {
     public static class PIDConstants {
         public static final PIDController kAlignPID = new PIDController(.02125, .05);
         public static final PIDController kMovePID = new PIDController(0, 0);
-        public static final SpeedPIDController kShooterPID = new SpeedPIDController(0, 0);
+        public static final SpeedPIDController kShooterPID = new SpeedPIDController(0.0025, 0.0002);
         public static final SpeedPIDController kIntakePID = new SpeedPIDController(0, 0);
         public static final SpeedPIDController kStoragePID = new SpeedPIDController(0, 0);
     }
