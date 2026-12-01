@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -11,20 +10,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.AutoFlowerIntake;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.AutoIntake;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.AutoScore;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.LimelightToggle;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.PanicResetRotation;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.ToggleFlywheels;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.BrakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualIntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualJankyAlign;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualKickerCommand;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualPivotCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualScoreCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualShootCommand;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualSpindexerCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualTransferCommand;
-import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.PivotCommand;
+import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.PivotSubsystem;
@@ -32,89 +27,106 @@ import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 //import org.firstinspires.ftc.teamcode.Subsystems.StorageSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 
-@TeleOp(name="Blue Teleop")
-public class BlueAllianceTeleop extends OpMode {
-    private GoBildaPinpointDriver pinpoint;
-    //    private Limelight3A limelight;
-    private PinpointLocalizer pinpointLocalizer;
-//    private LimelightLocalizer limelightLocalizer;
-//    private Localization localization;
+@TeleOp(name="Red Teleop")
+public class RedAllianceTeleop extends OpMode {
 
+    //PINPOINT
+    private GoBildaPinpointDriver pinpoint;
+    private PinpointLocalizer pinpointLocalizer;
+
+    //SUBSYSTEM
     private MecanumDriveSubsystem mecanumDriveSubsystem;
     private IntakeSubsystem intakeSubsystem;
     private PivotSubsystem pivotSubsystem;
     private TransferSubsystem transferSubsystem;
     private ShooterSubsystem shooterSubsystem;
 
+    //DRIVER
     private AutoFlowerIntake autoFlowerIntake;
     private AutoIntake autoIntake;
     private ManualJankyAlign manualJankyAlign;
-//    private AutoScore autoScore;
-//    private PanicResetRotation panicResetRotation;
 
-    //    private ToggleFlywheels toggleFlywheels;
-//    private BrakeCommand brakeCommand;
-//    private PivotCommand pivotCommand;
+    //SECONDARY
     private ManualIntakeCommand manualIntakeCommand;
     private ManualShootCommand manualShootCommand;
     private ManualTransferCommand manualTransferCommand;
     private ManualScoreCommand manualScoreCommand;
+
+
+//    private Limelight3A limelight;
+//    private LimelightLocalizer limelightLocalizer;
+//    private Localization localization;
+//    private AutoScore autoScore;
+//    private PanicResetRotation panicResetRotation;
+//    private ToggleFlywheels toggleFlywheels;
+//    private BrakeCommand brakeCommand;
+//    private PivotCommand pivotCommand;
 //    private ManualPivotCommand manualPivotCommand;
-
-
 //    private LimelightToggle limelightToggle;
 
+    //MISC
     private final ElapsedTime elapsedTime = new ElapsedTime();
     private double lastTime;
-
     private double time;
     private double dt;
 
 
     public void init() {
-
+        //////////////////////////////////////////////
+        //           PINPOINT SECTION               //
+        //////////////////////////////////////////////
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
         pinpoint.setEncoderResolution(Constants.PinpointConstants.kEncoderResolution, DistanceUnit.MM);
         pinpoint.setOffsets(Constants.PinpointConstants.kPodXOffset,
                 Constants.PinpointConstants.kPodYOffset,
                 DistanceUnit.INCH);
-
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
         pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
         pinpoint.initialize();
-//        pinpoint.setPosition(Localization.getRobotPose());
-
-//        limelight = hardwareMap.get(Limelight3A.class, "limelight");
-//        limelight.setPollRateHz(60);
-//        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
-//        limelight.start();
-
         pinpointLocalizer = new PinpointLocalizer(pinpoint);
-//        limelightLocalizer = new LimelightLocalizer(limelight);
-//        localization = new Localization(pinpointLocalizer, limelightLocalizer, this, Localization.getRobotPose());
 
+        //////////////////////////////////////////////
+        //           SUBSYSTEM SECTION              //
+        //////////////////////////////////////////////
         mecanumDriveSubsystem = new MecanumDriveSubsystem(this.hardwareMap, this);
         intakeSubsystem = new IntakeSubsystem(this);
         pivotSubsystem = new PivotSubsystem(this);
         transferSubsystem = new TransferSubsystem(this);
         shooterSubsystem = new ShooterSubsystem(this);
 
+        //////////////////////////////////////////////
+        //             DRIVER SECTION               //
+        //////////////////////////////////////////////
+        //Does not include the drive, which is created above in subsystems
         autoFlowerIntake = new AutoFlowerIntake(intakeSubsystem, transferSubsystem, pivotSubsystem, gamepad1);
         autoIntake = new AutoIntake(intakeSubsystem, transferSubsystem, gamepad1);
-//        autoScore = new AutoScore(mecanumDriveSubsystem, storageSubsystem, shooterSubsystem, limelight, gamepad1);
-//        panicResetRotation = new PanicResetRotation(gamepad1);
+        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
 
-//        toggleFlywheels = new ToggleFlywheels(shooterSubsystem, gamepad2);
-//        brakeCommand = new BrakeCommand(mecanumDriveSubsystem, gamepad2);
-//        pivotCommand = new PivotCommand(pivotSubsystem, gamepad2);
+
+        //////////////////////////////////////////////
+        //           SECONDARY SECTION              //
+        //////////////////////////////////////////////
         manualIntakeCommand = new ManualIntakeCommand(intakeSubsystem, gamepad2);
         manualShootCommand = new ManualShootCommand(shooterSubsystem, gamepad2);
         manualScoreCommand = new ManualScoreCommand(transferSubsystem, shooterSubsystem, gamepad2);
         manualTransferCommand = new ManualTransferCommand(transferSubsystem, gamepad2);
-        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
+
 
 //        limelightToggle = new LimelightToggle(shooterSubsystem, gamepad2);
+//        autoScore = new AutoScore(mecanumDriveSubsystem, storageSubsystem, shooterSubsystem, limelight, gamepad1);
+//        panicResetRotation = new PanicResetRotation(gamepad1);
+//        toggleFlywheels = new ToggleFlywheels(shooterSubsystem, gamepad2);
+//        brakeCommand = new BrakeCommand(mecanumDriveSubsystem, gamepad2);
+//        pivotCommand = new PivotCommand(pivotSubsystem, gamepad2);
+//        limelightLocalizer = new LimelightLocalizer(limelight);
+//        localization = new Localization(pinpointLocalizer, limelightLocalizer, this, Localization.getRobotPose());
+//        pinpoint.setPosition(Localization.getRobotPose());
+//        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+//        limelight.setPollRateHz(60);
+//        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
+//        limelight.start();
+
 
         lastTime = 0;
         elapsedTime.startTime();
@@ -133,31 +145,50 @@ public class BlueAllianceTeleop extends OpMode {
 
     @Override
     public void loop() {
+        ////MISC
         updatetime();
-//        limelight.getLatestResult();
         pinpoint.update();
-//        localization.operate(dt);
-//        limelightLocalizer.update(pinpointLocalizer);
-//        limelightToggle.operate();
         pinpointLocalizer.update();
-//        manualJankyAlign.operate(Constants.PinpointConstants.blueAlliance);
-        mecanumDriveSubsystem.operate(gamepad1, this.telemetry, Constants.PinpointConstants.blueAlliance, pinpointLocalizer);
+
+
+        //////////////////////////////////////////////
+        //             DRIVER SECTION               //
+        //////////////////////////////////////////////
+        mecanumDriveSubsystem.operate(gamepad1, this.telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer);
         autoFlowerIntake.operate();
         autoIntake.operate();
+
+
+        //////////////////////////////////////////////
+        //           SECONDARY SECTION              //
+        //////////////////////////////////////////////
+        manualIntakeCommand.operate();
+        manualScoreCommand.operate(telemetry);
+        manualTransferCommand.operate();
+
+
+
+        //////////////////////////////////////////////
+        //           SUBSYSTEM SECTION              //
+        //////////////////////////////////////////////
+        intakeSubsystem.update();
+        pivotSubsystem.update();
+        transferSubsystem.update();
+
+
+        ////KOLBY YOU NEED TO FIGURE OUT WHAT TO DO WITH THIS
+//        mecanumDriveSubsystem.updateBrake()
 //        autoScore.operate(Constants.PinpointConstants.redAlliance, dt);
 //        panicResetRotation.operate(localization);
 //        toggleFlywheels.operate();
 //        brakeCommand.operate();
 //        pivotCommand.operate(gamepad2);
-        manualIntakeCommand.operate();
-        manualShootCommand.operate();
-        manualScoreCommand.operate(telemetry);
-        manualTransferCommand.operate();
-        intakeSubsystem.update();
-        pivotSubsystem.update();
-        transferSubsystem.update();
-        shooterSubsystem.update();
-//        mecanumDriveSubsystem.updateBrake();
+//        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
+//        localization.operate(dt);
+//        limelightLocalizer.update(pinpointLocalizer);
+//        limelightToggle.operate();
+//        limelight.getLatestResult();
+
     }
 
     public void stop() {

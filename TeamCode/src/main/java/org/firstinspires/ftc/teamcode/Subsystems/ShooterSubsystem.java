@@ -30,6 +30,7 @@ public class ShooterSubsystem {
         leftFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
+    //RPM
     public void increaseRPM(double rpm) {
         testRPM += rpm;
     }
@@ -41,6 +42,37 @@ public class ShooterSubsystem {
     }
     public double getTestRPM() {
         return testRPM;
+    }
+    public double getRPM() {
+        return getLeftVelocity() * 60 /28;
+    }
+    public void setRPM(double rpm) {
+        leftFlywheel.setVelocity(rpm * 28 / 60);
+        rightFlywheel.setVelocity(rpm * 28 / 60);
+    }
+
+    //VELOCITY
+    public double getLeftVelocity() {
+        return leftFlywheel.getVelocity();
+    }
+    public double getRightVelocity() {
+        return rightFlywheel.getVelocity();
+    }
+    public void setVelocity(double velocity) {
+        leftFlywheel.setVelocity(velocity);
+        rightFlywheel.setVelocity(velocity);
+    }
+
+    //POWER
+    public void setPower(double power) {
+        leftFlywheel.setPower(power);
+        rightFlywheel.setPower(power);
+    }
+    public void setLeftFlywheelPower(double power) {
+        leftFlywheel.setPower(power);
+    }
+    public void setRightFlywheel(double power) {
+        rightFlywheel.setPower(power);
     }
     public void increasePower(double power) {
         testPower += power;
@@ -54,35 +86,19 @@ public class ShooterSubsystem {
     public double getTestPower() {
         return testPower;
     }
-    public void setPower(double power) {
-        leftFlywheel.setPower(power);
-        rightFlywheel.setPower(power);
-    }
-    public double getLeftVelocity() {
-        return leftFlywheel.getVelocity();
-    }
-    public double getRightVelocity() {
-        return rightFlywheel.getVelocity();
-    }
-    public void setVelocity(double velocity) {
-        leftFlywheel.setVelocity(velocity);
-        rightFlywheel.setVelocity(velocity);
-    }
+
+    //POSITION
     public double getLeftCP() {
         return leftFlywheel.getCurrentPosition();
     }
     public double getRightCP() {
         return rightFlywheel.getCurrentPosition();
     }
-    public void shutdown() {
-        leftFlywheel.setPower(0);
-        rightFlywheel.setPower(0);
-    }
 
+    //REQUEST POWER AND TOGGLE
     public void requestPower(double power) {
         requestedPower = power;
     }
-
     public void setManualToggle(boolean toggle) {
         manualToggle = toggle;
     }
@@ -90,29 +106,16 @@ public class ShooterSubsystem {
         return manualToggle;
     }
 
+
+    public void shutdown() {
+        leftFlywheel.setPower(0);
+        rightFlywheel.setPower(0);
+    }
+
     /** Call once at the END of loop(). Applies the last request (0 if none). */
     public void update() {
         leftFlywheel.setPower(requestedPower);
         rightFlywheel.setPower(requestedPower);
         requestedPower = 0;
-
-
-
-    }
-
-    public double getRPM() {
-        return getLeftVelocity() * 60 /28;
-    }
-    public void setRPM(double rpm) {
-        leftFlywheel.setVelocity(rpm * 28 / 60);
-        rightFlywheel.setVelocity(rpm * 28 / 60);
-    }
-
-
-    public void setLeftFlywheelPower(double power) {
-        leftFlywheel.setPower(power);
-    }
-    public void setRightFlywheel(double power) {
-        rightFlywheel.setPower(power);
     }
 }

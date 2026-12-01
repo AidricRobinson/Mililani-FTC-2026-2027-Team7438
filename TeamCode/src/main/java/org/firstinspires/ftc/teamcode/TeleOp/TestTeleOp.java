@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.TeleOp;
 
 
 import com.acmerobotics.dashboard.config.Config;
@@ -10,11 +10,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Commands.Test.FullShooterCommand;
-import org.firstinspires.ftc.teamcode.Commands.Test.TestAutoAlign;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlowerArm;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlywheelPID;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestIntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestTransferCommand;
+import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.PivotSubsystem;

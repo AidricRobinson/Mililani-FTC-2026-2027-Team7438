@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.AutoPath;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -11,14 +11,18 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoMoveLeft;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoTurn;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutonomousShoot;
+import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 
-import java.sql.Time;
 
-@Autonomous(name="Blue Score and Park", group = "Linear OpMode")
-public class BlueScoreAndPark extends LinearOpMode {
+//IDK donet work pls hel;lp
+
+
+@Autonomous(name="Red Score and Park", group = "Linear OpMode")
+public class RedScoreAndPark extends LinearOpMode {
     private ShooterSubsystem shooterSubsystem;
     private TransferSubsystem transferSubsystem;
     private MecanumDriveSubsystem mecanumDriveSubsystem;
@@ -40,7 +44,7 @@ public class BlueScoreAndPark extends LinearOpMode {
 
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
-        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, -90));
+        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 90));
         pinpoint.initialize();
 
         pinpointLocalizer = new PinpointLocalizer(pinpoint);
@@ -57,11 +61,11 @@ public class BlueScoreAndPark extends LinearOpMode {
 
         waitForStart();
         elapsedTime.startTime();
-        autonomousShoot.operate(2500);
+        autonomousShoot.operate(1800);
         shooterSubsystem.shutdown();
         transferSubsystem.shutdown();
         autoMoveLeft.operate(3);
-        autoTurn.operate(179.99);
+        autoTurn.operate(0);
         autoMoveLeft.operate(30);
 
 
