@@ -82,7 +82,7 @@ public class RedAllianceTeleop extends OpMode {
                 DistanceUnit.INCH);
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
-        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
+        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
         pinpoint.initialize();
         pinpointLocalizer = new PinpointLocalizer(pinpoint);
 
@@ -101,7 +101,7 @@ public class RedAllianceTeleop extends OpMode {
         //Does not include the drive, which is created above in subsystems
         autoFlowerIntake = new AutoFlowerIntake(intakeSubsystem, transferSubsystem, pivotSubsystem, gamepad1);
         autoIntake = new AutoIntake(intakeSubsystem, transferSubsystem, gamepad1);
-        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
+//        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
 
 
         //////////////////////////////////////////////
@@ -126,7 +126,8 @@ public class RedAllianceTeleop extends OpMode {
 //        limelight.setPollRateHz(60);
 //        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
 //        limelight.start();
-
+        telemetry.addData("Rotation: ", pinpointLocalizer.getHeading());
+        telemetry.update();
 
         lastTime = 0;
         elapsedTime.startTime();
@@ -155,8 +156,9 @@ public class RedAllianceTeleop extends OpMode {
         //             DRIVER SECTION               //
         //////////////////////////////////////////////
         mecanumDriveSubsystem.operate(gamepad1, this.telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer);
-        autoFlowerIntake.operate();
+//        autoFlowerIntake.operate();
         autoIntake.operate();
+//        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
 
 
         //////////////////////////////////////////////

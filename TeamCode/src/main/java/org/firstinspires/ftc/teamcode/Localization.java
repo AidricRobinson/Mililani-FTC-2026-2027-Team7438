@@ -64,15 +64,8 @@ public class Localization {
 
     }
     public static double getAngleError(double target, double current) {
-        double error = (target - current) % 360.0;
+        return (target - current + 180) % 360.0 - 180;
 
-        if (error > 180.0) {
-            error -= 360.0;
-        } else if (error < -180.0) {
-            error += 360.0;
-        }
-
-        return error;
     }
 
     // PINPOINT METHODS

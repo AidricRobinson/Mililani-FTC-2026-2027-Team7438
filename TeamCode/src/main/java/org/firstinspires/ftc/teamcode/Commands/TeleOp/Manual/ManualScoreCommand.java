@@ -25,7 +25,7 @@ public class ManualScoreCommand {
     }
 
     public void operate(Telemetry telemetry) {
-        pidController.createSetPoint(1700);
+        pidController.createSetPoint(1725);
         pidController.setProcessVariable(shooterSubsystem.getRPM());
         if (gamepad.left_trigger > 0.2) {
 

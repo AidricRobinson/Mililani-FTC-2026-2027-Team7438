@@ -111,10 +111,10 @@ public class MecanumDriveSubsystem {
 //        }
 
        //Field oriented version
-       double lf = (-rotY + rotX + rx) / denominator;
-       double lb = (-rotY - rotX + rx) / denominator;
-       double rf = (-rotY - rotX - rx) / denominator;
-       double rb = (-rotY + rotX - rx) / denominator;
+       double lf = (rotY - rotX + rx) / denominator;
+       double lb = (rotY + rotX + rx) / denominator;
+       double rf = (rotY + rotX - rx) / denominator;
+       double rb = (rotY - rotX - rx) / denominator;
        if (gamepad.right_trigger_pressed) {
            leftFront.setPower(lf * 0.4);
            leftBack.setPower(lb * 0.4);
