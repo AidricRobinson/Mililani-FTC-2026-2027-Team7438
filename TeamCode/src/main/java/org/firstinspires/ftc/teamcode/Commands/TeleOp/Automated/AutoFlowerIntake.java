@@ -21,13 +21,13 @@ public class AutoFlowerIntake {
 
     public void operate() {
         if (gamepad.left_bumper) {
-            intakeSubsystem.requestPower(0.75);
-            transferSubsystem.requestBottomHarvester(1);
+//            intakeSubsystem.requestPower(0.75);
+//            transferSubsystem.requestBottomHarvester(1);
             pivotSubsystem.setPivotDown();
-
-//            if (!transferSubsystem.beamBroken()) {
-                transferSubsystem.requestTopHarvester(.4);
-//            }
+//
+////            if (!transferSubsystem.beamBroken()) {
+//                transferSubsystem.requestTopHarvester(.4);
+////            }
         }
         else{
             pivotSubsystem.setPivotUp();

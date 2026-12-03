@@ -69,7 +69,7 @@ public class TestFlywheelDistance {
             x = min;
         }
 
-        telemetry.addData("Pollen RPM: ", shooterSubsystem.getTestRPM());
+        telemetry.addData("Shooter RPM: ", shooterSubsystem.getTestRPM());
         telemetry.addData("limelight ta: ", ta);
         telemetry.addData("Estimated distance: ", x);
 

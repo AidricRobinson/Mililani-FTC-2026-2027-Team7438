@@ -15,18 +15,20 @@ public class ManualTransferCommand {
     public void operate() {
         if (gamepad.right_trigger_pressed || gamepad.right_bumper) {
             transferSubsystem.requestTopHarvester(-1);
+        }
+        if (gamepad.right_bumper) {
             transferSubsystem.requestBottomHarvester(-1);
         }
-        else if (gamepad.x) {
+        if (gamepad.x) {
             transferSubsystem.requestTopHarvester(1);
         }
-        else if (gamepad.dpad_left) {
+        if (gamepad.dpad_left) {
             transferSubsystem.requestTopHarvester(-1);
         }
-        else if (gamepad.b){
+        if (gamepad.b) {
             transferSubsystem.requestBottomHarvester(1);
         }
-        else if (gamepad.dpad_right) {
+        if (gamepad.dpad_right) {
             transferSubsystem.requestBottomHarvester(-1);
         }
     }

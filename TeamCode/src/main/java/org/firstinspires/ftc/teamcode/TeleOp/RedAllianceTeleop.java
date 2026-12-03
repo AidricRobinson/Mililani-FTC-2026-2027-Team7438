@@ -176,6 +176,8 @@ public class RedAllianceTeleop extends OpMode {
         intakeSubsystem.update();
         pivotSubsystem.update();
         transferSubsystem.update();
+        shooterSubsystem.update();
+        mecanumDriveSubsystem.update();
 
 
         ////KOLBY YOU NEED TO FIGURE OUT WHAT TO DO WITH THIS

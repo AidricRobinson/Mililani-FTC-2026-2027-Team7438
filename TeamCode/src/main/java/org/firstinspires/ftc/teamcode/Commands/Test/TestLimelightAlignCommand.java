@@ -35,10 +35,10 @@ public class TestLimelightAlignCommand {
             double KFF = 0.05;
             double output = kp * (tx) + KFF;
 
-            mecanumDriveSubsystem.setLeftFrontPower(output);
-            mecanumDriveSubsystem.setLeftBackPower(output);
-            mecanumDriveSubsystem.setRightBackPower(-output);
-            mecanumDriveSubsystem.setRightFrontPower(-output);
+            mecanumDriveSubsystem.requestLeftFront(output);
+            mecanumDriveSubsystem.requestLeftBack(output);
+            mecanumDriveSubsystem.requestRightFront(-output);
+            mecanumDriveSubsystem.requestRightBack(-output);
             //Renewing the tx
             result = limelight.getLatestResult();
             if (result != null && result.isValid()) {

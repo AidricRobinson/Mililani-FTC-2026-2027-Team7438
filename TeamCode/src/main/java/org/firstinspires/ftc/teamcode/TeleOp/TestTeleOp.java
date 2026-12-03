@@ -120,7 +120,7 @@ public class TestTeleOp extends OpMode {
 //        testTransferCommand.operate();// keof uoiwajfoi[jfoip hw
 //        testFlowerArm.operate();// keof uoiwajfoi[jfoip hw
 //        intakeCommand.operate(gamepad1);
-//        mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer); // keof uoiwajfoi[jfoip hw
+        mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer); // keof uoiwajfoi[jfoip hw
 //        storageCommand.operate(gamepad1);
 //        autoAlignCommand.operate(Constants.PinpointConstants.redAlliance, pinpointLocalizer, alignkP, alignkFF);
 //        telemetry.addData("Align kP: ", alignkP);
@@ -130,6 +130,7 @@ public class TestTeleOp extends OpMode {
 //        transferSubsystem.update();
 //        shooterSubsystem.update();
 //        intakeSubsystem.update();
+        mecanumDriveSubsystem.update();
 
 //        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
 

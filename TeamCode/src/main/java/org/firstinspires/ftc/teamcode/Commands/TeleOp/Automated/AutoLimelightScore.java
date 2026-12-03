@@ -69,10 +69,10 @@ public class AutoLimelightScore {
             output = Math.max(-0.4, Math.min(0.4, kP * tx + Math.copySign(kFF, tx)));
 
             // Verify the motor signs on your robot.
-            mecanumDriveSubsystem.setLeftFrontPower(output);
-            mecanumDriveSubsystem.setLeftBackPower(output);
-            mecanumDriveSubsystem.setRightFrontPower(-output);
-            mecanumDriveSubsystem.setRightBackPower(-output);
+            mecanumDriveSubsystem.requestLeftFront(output);
+            mecanumDriveSubsystem.requestLeftBack(output);
+            mecanumDriveSubsystem.requestRightFront(-output);
+            mecanumDriveSubsystem.requestRightBack(-output);
 
             mecanumDriveSubsystem.requestBrake(0);
             // no storage request = storage stays off

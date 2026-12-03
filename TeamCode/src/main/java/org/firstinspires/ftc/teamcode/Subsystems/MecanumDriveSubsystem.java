@@ -14,18 +14,23 @@ import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 public class MecanumDriveSubsystem {
     //Make 4 motors (the four corne`rs)
 //    BHI260AP imu;
-    DcMotorEx leftFront;
-    DcMotorEx leftBack;
-    DcMotorEx rightFront;
-    DcMotorEx rightBack;
+    private DcMotorEx leftFront;
+    private DcMotorEx leftBack;
+    private DcMotorEx rightFront;
+    private DcMotorEx rightBack;
 
-    Servo brake;
+    private Servo brake;
 
 
 
 //    DcMotorEx xThroughbore;
 //    DcMotorEx yThroughbore;
     double heading;
+
+    private double lfRequestedPower = 0;
+    private double lbRequestedPower = 0;
+    private double rfRequestedPower = 0;
+    private double rbRequestedPower = 0;
 
 
 
@@ -161,6 +166,30 @@ public class MecanumDriveSubsystem {
     }
     public void setRightFrontPower(double power){
         rightFront.setPower(power);
+    }
+
+    public void requestLeftFront(double power) {
+       lfRequestedPower = power;
+    }
+    public void requestLeftBack(double power) {
+       lbRequestedPower = power;
+    }
+    public void requestRightFront(double power) {
+       rfRequestedPower = power;
+    }
+    public void requestRightBack(double power) {
+       rbRequestedPower = power;
+    }
+    public void update() {
+       setLeftFrontPower(lfRequestedPower);
+       setLeftBackPower(lbRequestedPower);
+       setRightFrontPower(rfRequestedPower);
+       setRightBackPower(rbRequestedPower);
+
+       lfRequestedPower = 0;
+       lbRequestedPower = 0;
+       rfRequestedPower = 0;
+       rbRequestedPower = 0;
     }
 
     public double[] encoderReading () {

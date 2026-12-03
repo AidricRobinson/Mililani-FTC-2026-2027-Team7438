@@ -64,7 +64,7 @@ public class Localization {
 
     }
     public static double getAngleError(double target, double current) {
-        return (target - current + 180) % 360.0 - 180;
+        return (((target - current + 180) % 360.0) - 180);
 
     }
 

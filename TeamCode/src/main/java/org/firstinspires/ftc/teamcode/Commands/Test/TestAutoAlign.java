@@ -65,10 +65,10 @@ public class TestAutoAlign {
             if (Math.abs(error) > 0.5) {
                 error = Localization.getAngleError(targetRotation, pinpointLocalizer.getHeading());
                 output = kP * error + Math.copySign(kFF, error);
-                mecanumDriveSubsystem.setRightFrontPower(-output);
-                mecanumDriveSubsystem.setRightBackPower(-output);
-                mecanumDriveSubsystem.setLeftFrontPower(+output);
-                mecanumDriveSubsystem.setLeftBackPower(+output);
+                mecanumDriveSubsystem.requestRightFront(-output);
+                mecanumDriveSubsystem.requestRightBack(-output);
+                mecanumDriveSubsystem.requestLeftFront(+output);
+                mecanumDriveSubsystem.requestLeftBack(+output);
             }
             else {
                 mecanumDriveSubsystem.shutdown();
