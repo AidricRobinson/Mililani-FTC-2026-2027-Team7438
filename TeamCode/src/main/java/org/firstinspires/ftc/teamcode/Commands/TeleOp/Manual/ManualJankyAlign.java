@@ -34,10 +34,10 @@ public class ManualJankyAlign {
             pinpointLocalizer.update();
             output = kP * error * Math.copySign(kFF, error);
 
-            mecanumDriveSubsystem.requestRightFront(-output);
-            mecanumDriveSubsystem.requestRightBack(-output);
-            mecanumDriveSubsystem.requestLeftFront(+output);
-            mecanumDriveSubsystem.requestLeftBack(+output);
+            mecanumDriveSubsystem.requestRightFront(+output);
+            mecanumDriveSubsystem.requestRightBack(+output);
+            mecanumDriveSubsystem.requestLeftFront(-output);
+            mecanumDriveSubsystem.requestLeftBack(-output);
         }
         else if ((gamepad.right_bumper && alliance.equals(Constants.PinpointConstants.redAlliance))
         || (gamepad.left_bumper && alliance.equals(Constants.PinpointConstants.blueAlliance))) {
@@ -47,10 +47,10 @@ public class ManualJankyAlign {
             pinpointLocalizer.update();
             output = kP * error * Math.copySign(kFF, error);
 
-            mecanumDriveSubsystem.requestRightFront(-output);
-            mecanumDriveSubsystem.requestRightBack(-output);
-            mecanumDriveSubsystem.requestLeftFront(+output);
-            mecanumDriveSubsystem.requestLeftBack(+output);
+            mecanumDriveSubsystem.requestRightFront(+output);
+            mecanumDriveSubsystem.requestRightBack(+output);
+            mecanumDriveSubsystem.requestLeftFront(-output);
+            mecanumDriveSubsystem.requestLeftBack(-output);
         }
         if (gamepad.leftBumperWasReleased() || gamepad.rightBumperWasReleased()) {
 //            mecanumDriveSubsystem.shutdown();

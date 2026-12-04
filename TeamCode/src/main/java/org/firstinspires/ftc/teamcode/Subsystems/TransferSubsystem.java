@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Constants;
 public class TransferSubsystem {
     private DcMotor topHarvester; //Motor for spinning the roller/wheel that takes the balls out of the spindexer.
     private CRServo leftServo; //Uses a servo for bottom harvester
+    private CRServo rightServo;
     private DigitalChannel irsensor;
 
     private double testPower;
@@ -23,6 +24,9 @@ public class TransferSubsystem {
 
         leftServo = opMode.hardwareMap.get(CRServo.class, "lHarv");
         leftServo.setDirection(DcMotorSimple.Direction.FORWARD);
+
+        rightServo = opMode.hardwareMap.get(CRServo.class, "rHarv");
+        rightServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         irsensor = opMode.hardwareMap.get(DigitalChannel.class, "ir");
         irsensor.setMode(DigitalChannel.Mode.INPUT);
@@ -48,6 +52,7 @@ public class TransferSubsystem {
     }
     public void setBottomHarvesterPower(double power) {
         leftServo.setPower(power);
+        rightServo.setPower(power);
     }
     public void shutdown(){
         topHarvester.setPower(0);
@@ -70,6 +75,7 @@ public class TransferSubsystem {
     public void update() {
         topHarvester.setPower(topHarvesterRequest);
         leftServo.setPower(bottomHarvesterRequest);
+        rightServo.setPower(bottomHarvesterRequest);
         topHarvesterRequest = 0;
         bottomHarvesterRequest = 0;
     }
