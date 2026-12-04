@@ -13,7 +13,7 @@ public class ManualJankyAlign {
     private Gamepad gamepad;
 
 
-    private final double kP = .1;
+    private final double kP = .085;
     private final double kFF = .2;
     private double setPoint;
     private double error = 180;
@@ -53,7 +53,7 @@ public class ManualJankyAlign {
             mecanumDriveSubsystem.requestLeftBack(+output);
         }
         if (gamepad.leftBumperWasReleased() || gamepad.rightBumperWasReleased()) {
-            mecanumDriveSubsystem.shutdown();
+//            mecanumDriveSubsystem.shutdown();
         }
 
 

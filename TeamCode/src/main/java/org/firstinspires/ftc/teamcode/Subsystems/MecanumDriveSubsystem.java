@@ -121,22 +121,22 @@ public class MecanumDriveSubsystem {
        double rf = (rotY + rotX - rx) / denominator;
        double rb = (rotY - rotX - rx) / denominator;
        if (gamepad.right_trigger_pressed) {
-           leftFront.setPower(lf * 0.4);
-           leftBack.setPower(lb * 0.4);
-           rightFront.setPower(rf * 0.4);
-           rightBack.setPower(rb * 0.4);
+           requestLeftFront(lf * 0.4);
+           requestLeftBack(lb * 0.4);
+           requestRightFront(rf * 0.4);
+           requestRightBack(rb * 0.4);
        }
        else if (gamepad.left_trigger_pressed || gamepad.left_bumper) {
-           leftFront.setPower(lf * 0.75);
-           leftBack.setPower(lb * 0.75);
-           rightFront.setPower(rf * 0.75);
-           rightBack.setPower(rb * 0.75);
+           requestLeftFront(lf * 0.75);
+           requestLeftBack(lb * 0.75);
+           requestRightFront(rf * 0.75);
+           requestRightBack(rb * 0.75);
        }
        else {
-           leftFront.setPower(lf);
-           leftBack.setPower(lb);
-           rightFront.setPower(rf);
-           rightBack.setPower(rb);
+           requestLeftFront(lf);
+           requestLeftBack(lb);
+           requestRightFront(rf);
+           requestRightBack(rb);
        }
 
        //Robot oriented - retired and is no longer needed

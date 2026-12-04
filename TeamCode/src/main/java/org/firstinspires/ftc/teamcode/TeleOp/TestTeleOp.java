@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualJankyAlign;
 import org.firstinspires.ftc.teamcode.Commands.Test.FullShooterCommand;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlowerArm;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlywheelPID;
@@ -48,6 +49,7 @@ public class TestTeleOp extends OpMode {
 
 
     private ShooterSubsystem shooterSubsystem;
+    private ManualJankyAlign manualJankyAlign;
     private FullShooterCommand fullShooterCommand;
 //    private TestStorageCommand testStorageCommand;
     private TestFlywheelPID testFlywheelPID;
@@ -95,6 +97,7 @@ public class TestTeleOp extends OpMode {
         testTransferCommand = new TestTransferCommand(transferSubsystem, gamepad1);
         testFlywheelPID = new TestFlywheelPID(shooterSubsystem, gamepad1);
         testFlowerArm = new TestFlowerArm(pivotSubsystem, gamepad2);
+        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
 //        storageSubsystem = new StorageSubsystem(this) ;
 
 //        intakeCommand = new IntakeCommand(intakeSubsystem, gamepad1);
@@ -120,19 +123,21 @@ public class TestTeleOp extends OpMode {
 //        testTransferCommand.operate();// keof uoiwajfoi[jfoip hw
 //        testFlowerArm.operate();// keof uoiwajfoi[jfoip hw
 //        intakeCommand.operate(gamepad1);
+
         mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer); // keof uoiwajfoi[jfoip hw
+        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
 //        storageCommand.operate(gamepad1);
 //        autoAlignCommand.operate(Constants.PinpointConstants.redAlliance, pinpointLocalizer, alignkP, alignkFF);
 //        telemetry.addData("Align kP: ", alignkP);
 //        telemetry.addData("Align kFF: ", alignkFF);
-        testFlywheelPID.operate(telemetry);
+//        testFlywheelPID.operate(telemetry);
 //        storageSubsystem.update();
 //        transferSubsystem.update();
 //        shooterSubsystem.update();
 //        intakeSubsystem.update();
         mecanumDriveSubsystem.update();
 
-//        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
+        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
 
         telemetry.update();
     }
