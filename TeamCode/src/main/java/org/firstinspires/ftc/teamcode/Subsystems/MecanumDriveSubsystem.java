@@ -32,6 +32,9 @@ public class MecanumDriveSubsystem {
     private double rfRequestedPower = 0;
     private double rbRequestedPower = 0;
 
+    private double rotX;
+    private double rotY;
+
 
 
 
@@ -98,8 +101,8 @@ public class MecanumDriveSubsystem {
 
 
        double botHeading = heading;
-       double rotX = x * Math.cos(botHeading) - y * Math.sin(botHeading);
-       double rotY = x * Math.sin(botHeading) + y * Math.cos(botHeading);
+       rotX = x * Math.cos(botHeading) - y * Math.sin(botHeading);
+       rotY = x * Math.sin(botHeading) + y * Math.cos(botHeading);
        double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
 
 
@@ -147,6 +150,12 @@ public class MecanumDriveSubsystem {
 //            rightBack.setPower((y + x + rx)/ denominator);
 
 
+   }
+   public double getRotX() {
+       return rotX;
+   }
+   public double getRotY() {
+       return rotY;
    }
 
    public void setBrakePosition(int position) {

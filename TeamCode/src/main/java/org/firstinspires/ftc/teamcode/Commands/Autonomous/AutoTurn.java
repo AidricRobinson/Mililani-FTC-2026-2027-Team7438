@@ -12,8 +12,8 @@ public class AutoTurn {
     private MecanumDriveSubsystem mecanumDriveSubsystem;
     private PinpointLocalizer pinpointLocalizer;
     private LinearOpMode linearOpMode;
-    private final double kP = .02125;
-    private final double kFF = .05;
+    private final double kP = .01;
+    private final double kFF = .08;
     private double error = 180;
     public AutoTurn(MecanumDriveSubsystem mecanumDriveSubsystem, PinpointLocalizer pinpointLocalizer, LinearOpMode linearOpMode) {
         this.mecanumDriveSubsystem = mecanumDriveSubsystem;
@@ -26,12 +26,12 @@ public class AutoTurn {
             double output = 0;
             pinpointLocalizer.update();
             error = Localization.getAngleError(targetRotation, pinpointLocalizer.getHeading());
-            output = kP * error * Math.copySign(kFF, error);
+            output = kP * error + Math.copySign(kFF, error);
 
-            mecanumDriveSubsystem.setRightFrontPower(-output);
-            mecanumDriveSubsystem.setRightBackPower(-output);
-            mecanumDriveSubsystem.setLeftFrontPower(+output);
-            mecanumDriveSubsystem.setLeftBackPower(+output);
+            mecanumDriveSubsystem.setRightFrontPower(output);
+            mecanumDriveSubsystem.setRightBackPower(output);
+            mecanumDriveSubsystem.setLeftFrontPower(-output);
+            mecanumDriveSubsystem.setLeftBackPower(-output);
         }
         mecanumDriveSubsystem.shutdown();
     }

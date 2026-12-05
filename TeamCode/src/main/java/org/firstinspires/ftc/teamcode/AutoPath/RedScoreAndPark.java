@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoTurn;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutonomousShoot;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
+import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
@@ -26,6 +27,7 @@ public class RedScoreAndPark extends LinearOpMode {
     private ShooterSubsystem shooterSubsystem;
     private TransferSubsystem transferSubsystem;
     private MecanumDriveSubsystem mecanumDriveSubsystem;
+    private IntakeSubsystem intakeSubsystem;
     private GoBildaPinpointDriver pinpoint;
     private PinpointLocalizer pinpointLocalizer;
 
@@ -52,11 +54,13 @@ public class RedScoreAndPark extends LinearOpMode {
         mecanumDriveSubsystem = new MecanumDriveSubsystem(hardwareMap, this);
         shooterSubsystem = new ShooterSubsystem(this);
         transferSubsystem = new TransferSubsystem(this);
+        intakeSubsystem = new IntakeSubsystem(this);
+
 
         autoMoveLeft = new AutoMoveLeft(mecanumDriveSubsystem, this, elapsedTime);
         autoTurn = new AutoTurn(mecanumDriveSubsystem, pinpointLocalizer, this);
         autonomousShoot = new AutonomousShoot(this,
-                shooterSubsystem, transferSubsystem, elapsedTime);
+                shooterSubsystem, transferSubsystem, intakeSubsystem, elapsedTime);
 
 
         waitForStart();

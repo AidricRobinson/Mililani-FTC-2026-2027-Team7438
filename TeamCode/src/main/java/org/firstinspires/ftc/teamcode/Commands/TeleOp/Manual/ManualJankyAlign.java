@@ -13,8 +13,8 @@ public class ManualJankyAlign {
     private Gamepad gamepad;
 
 
-    private final double kP = .085;
-    private final double kFF = .2;
+    private final double kP = .0125;
+    private final double kFF = .075;
     private double setPoint;
     private double error = 180;
 
@@ -26,34 +26,28 @@ public class ManualJankyAlign {
 
     }
     public void operate(String alliance) {
+        double rx = 0;
+        double output = 0;
         if ((gamepad.left_bumper && alliance.equals(Constants.PinpointConstants.redAlliance))
         || (gamepad.right_bumper && alliance.equals(Constants.PinpointConstants.blueAlliance))) {
             setPoint = -90;
-            error = Localization.getAngleError(setPoint, pinpointLocalizer.getHeading());
-            double output = 0;
-            pinpointLocalizer.update();
-            output = kP * error * Math.copySign(kFF, error);
-
-            mecanumDriveSubsystem.requestRightFront(+output);
-            mecanumDriveSubsystem.requestRightBack(+output);
-            mecanumDriveSubsystem.requestLeftFront(-output);
-            mecanumDriveSubsystem.requestLeftBack(-output);
         }
         else if ((gamepad.right_bumper && alliance.equals(Constants.PinpointConstants.redAlliance))
         || (gamepad.left_bumper && alliance.equals(Constants.PinpointConstants.blueAlliance))) {
             setPoint = 90;
-            error = Localization.getAngleError(setPoint, pinpointLocalizer.getHeading());
-            double output = 0;
-            pinpointLocalizer.update();
-            output = kP * error * Math.copySign(kFF, error);
-
-            mecanumDriveSubsystem.requestRightFront(+output);
-            mecanumDriveSubsystem.requestRightBack(+output);
-            mecanumDriveSubsystem.requestLeftFront(-output);
-            mecanumDriveSubsystem.requestLeftBack(-output);
         }
-        if (gamepad.leftBumperWasReleased() || gamepad.rightBumperWasReleased()) {
+        if (gamepad.left_bumper || gamepad.right_bumper) {
 //            mecanumDriveSubsystem.shutdown();
+            error = Localization.getAngleError(setPoint, pinpointLocalizer.getHeading());
+            pinpointLocalizer.update();
+            rx = kP * error + Math.copySign(kFF, error);
+
+            double denominator = Math.max(Math.abs(mecanumDriveSubsystem.getRotX())
+                    + Math.abs(mecanumDriveSubsystem.getRotY()) + Math.abs(rx), 1);
+            mecanumDriveSubsystem.requestRightFront(mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() +rx);
+            mecanumDriveSubsystem.requestRightBack(mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() +rx);
+            mecanumDriveSubsystem.requestLeftFront(mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() -rx);
+            mecanumDriveSubsystem.requestLeftBack(mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() -rx);
         }
 
 

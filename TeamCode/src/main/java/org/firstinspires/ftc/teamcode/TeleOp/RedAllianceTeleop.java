@@ -101,7 +101,7 @@ public class RedAllianceTeleop extends OpMode {
         //Does not include the drive, which is created above in subsystems
         autoFlowerIntake = new AutoFlowerIntake(intakeSubsystem, transferSubsystem, pivotSubsystem, gamepad1);
         autoIntake = new AutoIntake(intakeSubsystem, transferSubsystem, gamepad1);
-//        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
+        manualJankyAlign = new ManualJankyAlign(mecanumDriveSubsystem, pinpointLocalizer, gamepad1);
 
 
         //////////////////////////////////////////////
@@ -157,8 +157,9 @@ public class RedAllianceTeleop extends OpMode {
         //////////////////////////////////////////////
         mecanumDriveSubsystem.operate(gamepad1, this.telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer);
 //        autoFlowerIntake.operate();
+        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
         autoIntake.operate();
-//        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
+
 
 
         //////////////////////////////////////////////
