@@ -10,6 +10,9 @@ public class AutoMove {
     private LinearOpMode linearOpMode;
     private PinpointLocalizer pinpointLocalizer;
 
+    private static final double kP = 0;
+    private static final double kFF = 0;
+
     public AutoMove(MecanumDriveSubsystem mecanumDriveSubsystem, LinearOpMode linearOpMode, PinpointLocalizer pinpointLocalizer) {
         this.mecanumDriveSubsystem = mecanumDriveSubsystem;
         this.linearOpMode = linearOpMode;

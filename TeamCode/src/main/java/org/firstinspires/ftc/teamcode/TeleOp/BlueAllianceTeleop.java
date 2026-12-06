@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualShootCommand;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualSpindexerCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualTransferCommand;
 import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.Localization;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.MecanumDriveSubsystem;
@@ -93,8 +94,17 @@ public class BlueAllianceTeleop extends OpMode {
                 DistanceUnit.INCH);
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
-        pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
-        pinpoint.initialize();
+        try {
+            pinpoint.setPosition(Localization.getRobotPose());
+        }
+        catch (NullPointerException n) {
+            pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
+        }
+        finally {
+            pinpoint.initialize();
+        }
+
+
         pinpointLocalizer = new PinpointLocalizer(pinpoint);
 
 

@@ -16,6 +16,9 @@ public class ShooterSubsystem {
     private double requestedPower;
     private static boolean manualToggle = false;
 
+    private boolean leftHiveStatus = false;
+    private boolean rightHiveStatus = true;
+
 
     public ShooterSubsystem (OpMode opMode) {
         leftFlywheel = opMode.hardwareMap.get(DcMotorEx.class, "leftFlywheel");
@@ -117,5 +120,20 @@ public class ShooterSubsystem {
         leftFlywheel.setPower(requestedPower);
         rightFlywheel.setPower(requestedPower);
         requestedPower = 0;
+    }
+
+    public boolean leftHiveTipped() {
+        return leftHiveStatus;
+    }
+    public boolean rightHiveTipped() {
+        return rightHiveStatus;
+    }
+    public void activateLeftHive() {
+        leftHiveStatus = true;
+        rightHiveStatus = false;
+    }
+    public void activateRightHive() {
+        leftHiveStatus = false;
+        rightHiveStatus = true;
     }
 }

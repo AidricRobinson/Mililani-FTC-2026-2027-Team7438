@@ -38,7 +38,7 @@ public class ManualJankyAlign {
         }
         if (gamepad.left_bumper || gamepad.right_bumper) {
 //            mecanumDriveSubsystem.shutdown();
-            error = Localization.getAngleError(setPoint, pinpointLocalizer.getHeading());
+            error = Localization.getAngleError(setPoint, pinpointLocalizer.getHeading() + (pinpointLocalizer.getHeadingVelocity() * .02));
             pinpointLocalizer.update();
             rx = kP * error + Math.copySign(kFF, error);
 

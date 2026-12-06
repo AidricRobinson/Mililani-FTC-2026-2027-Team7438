@@ -32,6 +32,9 @@ public class Localization {
         ekf = new PoseEKF(initialPose);
         pinpoint.setPose(initialPose);
     }
+    public void update(PinpointLocalizer pinpointLocalizer) {
+        estimatedPose = pinpointLocalizer.getPose();
+    }
 
     public void operate(double dt) {
         // Pinpoint is updated once per loop by the OpMode
@@ -102,10 +105,10 @@ public class Localization {
         estimatedPose = pose;
     }
 
-    public static double getDistance(double targetX, double targetY) {
+    public static double getDistance(double currentX, double currentY, double targetX, double targetY) {
         return Math.sqrt(
-                Math.pow(Math.abs(targetX - getPoseX()), 2)
-                        + Math.pow(Math.abs(targetY - getPoseY()), 2)
+                Math.pow(Math.abs(targetX - currentX), 2)
+                        + Math.pow(Math.abs(targetY - currentY), 2)
         );
     }
 

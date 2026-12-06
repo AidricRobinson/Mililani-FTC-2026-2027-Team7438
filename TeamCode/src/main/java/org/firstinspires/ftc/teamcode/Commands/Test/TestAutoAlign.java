@@ -32,8 +32,8 @@ public class TestAutoAlign {
 
 
         if (gamepad.left_bumper && alliance.equals(Constants.PinpointConstants.redAlliance)) {
-            distanceT = Localization.getDistance(Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
-            distanceB = Localization.getDistance(Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
+            distanceT = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
+            distanceB = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
             min = Math.min(distanceT, distanceB);
             if (min == distanceT) {
                 targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
@@ -45,8 +45,8 @@ public class TestAutoAlign {
 
         }
         if (gamepad.left_bumper && alliance.equals(Constants.PinpointConstants.blueAlliance)) {
-            distanceT = Localization.getDistance(Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
-            distanceB = Localization.getDistance(Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
+            distanceT = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
+            distanceB = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
             min = Math.min(distanceT, distanceB);
             if (min == distanceT) {
                 targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
