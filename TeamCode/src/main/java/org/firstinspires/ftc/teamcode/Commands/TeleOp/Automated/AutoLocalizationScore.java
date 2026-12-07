@@ -39,28 +39,28 @@ public class AutoLocalizationScore {
     }
     public void operate(String alliance, double dt) {
         if (alliance.equals("RED")) {
-            distanceT = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
-            distanceB = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
+            distanceT = Localization.getDistance(Localization.predictedX(), Localization.predictedY(), Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
+            distanceB = Localization.getDistance(Localization.predictedX(), Localization.predictedY(), Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
             min = Math.min(distanceT, distanceB);
             x = min;
             if (min == distanceT) {
-                targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
+                targetRotation = Localization.getTargetRotation(Localization.predictedX(), Localization.predictedY(),Constants.PinpointConstants.kTopRedHive[0], Constants.PinpointConstants.kTopRedHive[1]);
             }
             if (min == distanceB) {
-                targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
+                targetRotation = Localization.getTargetRotation(Localization.predictedX(), Localization.predictedY(),Constants.PinpointConstants.kBottomRedHive[0], Constants.PinpointConstants.kBottomRedHive[1]);
             }
 
         }
         if (alliance.equals("BLUE")) {
-            distanceT = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
-            distanceB = Localization.getDistance(pinpointLocalizer.getX(), pinpointLocalizer.getY(), Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
+            distanceT = Localization.getDistance(Localization.predictedX(), Localization.predictedY(), Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
+            distanceB = Localization.getDistance(Localization.predictedX(), Localization.predictedY(), Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
             min = Math.min(distanceT, distanceB);
             x = min;
             if (min == distanceT) {
-                targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
+                targetRotation = Localization.getTargetRotation(Localization.predictedX(), Localization.predictedY(),Constants.PinpointConstants.kTopBlueHive[0], Constants.PinpointConstants.kTopBlueHive[1]);
             }
             if (min == distanceB) {
-                targetRotation = Localization.getTargetRotation(Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
+                targetRotation = Localization.getTargetRotation(Localization.predictedX(), Localization.predictedY(),Constants.PinpointConstants.kBottomBlueHive[0], Constants.PinpointConstants.kBottomBlueHive[1]);
             }
 
         }
@@ -72,9 +72,9 @@ public class AutoLocalizationScore {
 
 
 
-        double error = Localization.getAngleError(targetRotation, Localization.getPoseRotation());
+        double error = Localization.getAngleError(targetRotation, Localization.predictedHeading());
         if (Math.abs(error) >= 0.5) {
-            error = Localization.getAngleError(targetRotation, Localization.getPoseRotation());
+            error = Localization.getAngleError(targetRotation, Localization.predictedHeading());
             output = kP * error + Math.copySign(kFF, error);
             mecanumDriveSubsystem.requestRightFront(output);
             mecanumDriveSubsystem.requestRightBack(output);

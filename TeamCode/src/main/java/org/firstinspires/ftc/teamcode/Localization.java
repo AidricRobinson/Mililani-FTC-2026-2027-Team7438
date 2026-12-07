@@ -32,9 +32,7 @@ public class Localization {
         ekf = new PoseEKF(initialPose);
         pinpoint.setPose(initialPose);
     }
-    public void update(PinpointLocalizer pinpointLocalizer) {
-        estimatedPose = pinpointLocalizer.getPose();
-    }
+
 
     public void operate(double dt) {
         // Pinpoint is updated once per loop by the OpMode
@@ -112,9 +110,9 @@ public class Localization {
         );
     }
 
-    public static double getTargetRotation(double targetX, double targetY) {
-        double changeX = targetX - getPoseX();
-        double changeY = targetY - getPoseY();
+    public static double getTargetRotation(double currentX, double currentY, double targetX, double targetY) {
+        double changeX = targetX - currentX;
+        double changeY = targetY - currentY;
 //        double changeX = targetX - pinpoint.getPosX(DistanceUnit.INCH);
 //        double changeY = targetY - pinpoint.getPosY(DistanceUnit.INCH);
 
@@ -158,16 +156,30 @@ public class Localization {
     }
 
 
-    public Pose2D predictedPose(Pose2D currentPose, double dt) {
-        double predictedX = currentPose.getX(DistanceUnit.INCH);
-        double predictedY = currentPose.getY(DistanceUnit.INCH);
-        double predictedTheta = currentPose.getHeading(AngleUnit.DEGREES);
+    public static Pose2D predictedPose(PinpointLocalizer pinpoint, double dt) {
+        double predictedX = pinpoint.getX();
+        double predictedY = pinpoint.getY();
+        double predictedTheta = pinpoint.getHeading();
 
         predictedX += pinpoint.getFieldXVelocity() * dt;
         predictedY += pinpoint.getFieldYVelocity() * dt;
         predictedTheta += pinpoint.getHeadingVelocity() * dt;
 
         return new Pose2D(DistanceUnit.INCH, predictedX, predictedY, AngleUnit.DEGREES, predictedTheta);
+    }
+    public static double predictedX() {
+        return predictedPose.getX(DistanceUnit.INCH);
+    }
+    public static double predictedY() {
+        return predictedPose.getY(DistanceUnit.INCH);
+    }
+    public static double predictedHeading() {
+        return predictedPose.getHeading(AngleUnit.DEGREES);
+    }
+
+    public static void update(PinpointLocalizer pinpointLocalizer) {
+        estimatedPose = pinpointLocalizer.getPose();
+        predictedPose = predictedPose(pinpointLocalizer, .02);
     }
 
 }
