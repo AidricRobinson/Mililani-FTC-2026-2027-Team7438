@@ -5,6 +5,8 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.PIDController;
 import org.firstinspires.ftc.teamcode.SpeedPIDController;
@@ -19,6 +21,7 @@ public class TestLimelightShootCommand {
     private LLResult result;
     private SpeedPIDController pidController;
     double x;
+    double ta;
 
     public TestLimelightShootCommand(ShooterSubsystem shooterSubsystem,
                                      TransferSubsystem transferSubsystem,
@@ -30,24 +33,40 @@ public class TestLimelightShootCommand {
         this.gamepad = gamepad;
 
         pidController = Constants.PIDConstants.kShooterPID;
-
         x = 0;
+        ta = 0;
     }
-    public void operate(double dt) {
-        result = limelight.getLatestResult();
-        if (result != null && result.isValid()) {
-            x = result.getTa();
+    public void operate(Telemetry telemetry) {
+       result = limelight.getLatestResult();
+
+       if (result != null) {
+           if (result.isValid()) {
+               ta = result.getTa();
+           }
+       }
+        double rpm = Constants.PinpointConstants.kLimeA*Math.pow(ta, 2)
+                + Constants.PinpointConstants.kLimeB * ta
+                + Constants.PinpointConstants.kLimeC;
+
+        pidController.createSetPoint(rpm);
+        pidController.setProcessVariable(shooterSubsystem.getRPM());
+        if (gamepad.left_trigger_pressed) {
+
+            shooterSubsystem.requestPower(pidController.getOutput());
         }
-        if (gamepad.right_bumper) {
-            pidController.createSetPoint(Constants.PinpointConstants.kLimeA * Math.pow(x, 2)
-            + Constants.PinpointConstants.kLimeB * x
-            + Constants.PinpointConstants.kLimeC);
-            pidController.setProcessVariable(shooterSubsystem.getRPM());
-            shooterSubsystem.setPower(pidController.getOutput());
+        if (gamepad.left_bumper) {
+            transferSubsystem.requestBottomHarvester(1);
+            transferSubsystem.requestTopHarvester(1);
         }
-        else {
-            shooterSubsystem.shutdown();
+        if (gamepad.y) {
+            rpm += 20;
         }
+        if (gamepad.a) {
+            rpm -= 10;
+        }
+        telemetry.addData("rpm: ", rpm);
+        telemetry.addData("ta: ", ta);
+        telemetry.update();
     }
 
 

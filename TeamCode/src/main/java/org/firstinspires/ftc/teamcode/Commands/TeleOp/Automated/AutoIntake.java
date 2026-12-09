@@ -17,12 +17,12 @@ public class AutoIntake {
     }
 
     public void operate() {
-        if (gamepad.left_trigger_pressed) {
-            intakeSubsystem.requestPower(0.6);
+        if (gamepad.left_trigger_pressed || gamepad.left_bumper) {
+            intakeSubsystem.requestPower(0.75);
 
             transferSubsystem.requestBottomHarvester(1);
             if (transferSubsystem.isBeamBroken()) {
-                transferSubsystem.requestTopHarvester(.05);
+//                transferSubsystem.requestTopHarvester(.05);
             }
             else {
                 transferSubsystem.requestTopHarvester(.75);

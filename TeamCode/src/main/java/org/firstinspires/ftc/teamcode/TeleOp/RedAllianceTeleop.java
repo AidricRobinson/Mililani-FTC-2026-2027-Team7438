@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -18,6 +19,8 @@ import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualScoreCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualShootCommand;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualSpindexerCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualTransferCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightAlignCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightShootCommand;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Localization;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
@@ -65,6 +68,10 @@ public class RedAllianceTeleop extends OpMode {
 //    private ManualPivotCommand manualPivotCommand;
 //    private LimelightToggle limelightToggle;
 
+    private Limelight3A limelight;
+    private TestLimelightAlignCommand testLimelightAlignCommand;
+    private TestLimelightShootCommand testLimelightShootCommand;
+
     //MISC
     private final ElapsedTime elapsedTime = new ElapsedTime();
     private double lastTime;
@@ -84,7 +91,9 @@ public class RedAllianceTeleop extends OpMode {
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
         try {
-            pinpoint.setPosition(Localization.getRobotPose());
+//            pinpoint.setPosition(Localization.getRobotPose());
+            pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
+
         }
         catch (NullPointerException n) {
             pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0));
@@ -121,6 +130,13 @@ public class RedAllianceTeleop extends OpMode {
         manualScoreCommand = new ManualScoreCommand(transferSubsystem, shooterSubsystem, gamepad2);
         manualTransferCommand = new ManualTransferCommand(transferSubsystem, gamepad2);
 
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(60);
+        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
+        limelight.start();
+
+        testLimelightAlignCommand = new TestLimelightAlignCommand(mecanumDriveSubsystem, limelight);
+        testLimelightShootCommand = new TestLimelightShootCommand(shooterSubsystem, transferSubsystem, limelight, gamepad2);
 
 //        limelightToggle = new LimelightToggle(shooterSubsystem, gamepad2);
 //        autoScore = new AutoScore(mecanumDriveSubsystem, storageSubsystem, shooterSubsystem, limelight, gamepad1);
@@ -165,8 +181,8 @@ public class RedAllianceTeleop extends OpMode {
         //             DRIVER SECTION               //
         //////////////////////////////////////////////
         mecanumDriveSubsystem.operate(gamepad1, this.telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer);
-//        autoFlowerIntake.operate();
-        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
+        autoFlowerIntake.operate();
+//        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
         autoIntake.operate();
 
 
@@ -175,10 +191,12 @@ public class RedAllianceTeleop extends OpMode {
         //           SECONDARY SECTION              //
         //////////////////////////////////////////////
         manualIntakeCommand.operate();
-        manualScoreCommand.operate(telemetry);
+//        manualScoreCommand.operate(telemetry);
+        manualShootCommand.operate();
         manualTransferCommand.operate();
 
-
+        testLimelightAlignCommand.operate(gamepad1, telemetry);
+        testLimelightShootCommand.operate(telemetry);
 
         //////////////////////////////////////////////
         //           SUBSYSTEM SECTION              //

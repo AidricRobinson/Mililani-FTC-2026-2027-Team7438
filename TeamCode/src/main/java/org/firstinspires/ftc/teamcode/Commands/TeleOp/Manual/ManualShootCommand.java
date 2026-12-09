@@ -26,7 +26,7 @@ public class ManualShootCommand {
             shooterSubsystem.requestPower(-.01);
         }
         else if (gamepad.right_trigger_pressed) {
-            shooterSubsystem.requestPower(-1);
+            shooterSubsystem.requestPower(-.5);
         }
     }
     public void shutdown() {

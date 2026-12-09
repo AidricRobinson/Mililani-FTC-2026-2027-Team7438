@@ -3,17 +3,21 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.Commands.TeleOp.Automated.AutoIntake;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualJankyAlign;
 import org.firstinspires.ftc.teamcode.Commands.Test.FullShooterCommand;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlowerArm;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestFlywheelPID;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestIntakeCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightAlignCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightShootCommand;
 import org.firstinspires.ftc.teamcode.Commands.Test.TestTransferCommand;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
@@ -37,11 +41,13 @@ public class TestTeleOp extends OpMode {
     private PinpointLocalizer pinpointLocalizer;
     private PivotSubsystem pivotSubsystem;
     private TransferSubsystem transferSubsystem;
+    private AutoIntake autoIntake;
+    private Limelight3A limelight;
 
 //    private IntakeCommand intakeCommand;
 //    private StorageCommand storageCommand;
     private TestTransferCommand testTransferCommand;
-
+    private TestLimelightAlignCommand testLimelightAlignCommand;
     private IntakeSubsystem intakeSubsystem;
     private TestIntakeCommand testIntakeCommand;
 //    private StorageSubsystem storageSubsystem;
@@ -57,6 +63,8 @@ public class TestTeleOp extends OpMode {
     public static double alignkP = .02125;
     public static double alignkFF = .05;
 
+
+    private TestLimelightShootCommand testLimelightShootCommand;
 
 //    private TestAutoAlign autoAlignCommand;
 
@@ -109,6 +117,15 @@ public class TestTeleOp extends OpMode {
 
 //        autoAlignCommand = new TestAutoAlign(mecanumDriveSubsystem, gamepad1);
 
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(60);
+        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
+        limelight.start();
+
+        autoIntake = new AutoIntake(intakeSubsystem, transferSubsystem, gamepad1);
+
+        testLimelightAlignCommand = new TestLimelightAlignCommand(mecanumDriveSubsystem, limelight);
+        testLimelightShootCommand = new TestLimelightShootCommand(shooterSubsystem, transferSubsystem, limelight, gamepad1);
     }
 
     @Override
@@ -125,7 +142,7 @@ public class TestTeleOp extends OpMode {
 //        intakeCommand.operate(gamepad1);
 
         mecanumDriveSubsystem.operate(gamepad1, telemetry, Constants.PinpointConstants.redAlliance, pinpointLocalizer); // keof uoiwajfoi[jfoip hw
-        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
+//        manualJankyAlign.operate(Constants.PinpointConstants.redAlliance);
 //        storageCommand.operate(gamepad1);
 //        autoAlignCommand.operate(Constants.PinpointConstants.redAlliance, pinpointLocalizer, alignkP, alignkFF);
 //        telemetry.addData("Align kP: ", alignkP);
@@ -135,9 +152,17 @@ public class TestTeleOp extends OpMode {
 //        transferSubsystem.update();
 //        shooterSubsystem.update();
 //        intakeSubsystem.update();
+        testLimelightAlignCommand.operate(gamepad1, telemetry);
+        testLimelightShootCommand.operate(telemetry);
         mecanumDriveSubsystem.update();
 
-        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
+        autoIntake.operate();
+
+        shooterSubsystem.update();
+        transferSubsystem.update();
+        intakeSubsystem.update();
+
+//        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
 
         telemetry.update();
     }

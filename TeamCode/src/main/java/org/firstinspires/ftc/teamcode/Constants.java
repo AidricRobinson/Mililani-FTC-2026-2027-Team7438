@@ -41,9 +41,9 @@ public class Constants {
 
 
 
-        public static final double kLimeA = 1;
-        public static final double kLimeB = 1;
-        public static final double kLimeC = 1;
+        public static final double kLimeA = -387.4555905;
+        public static final double kLimeB = 396.5906755;
+        public static final double kLimeC = 1665.035999;
 
 
         public static final double kPoseA = 1;

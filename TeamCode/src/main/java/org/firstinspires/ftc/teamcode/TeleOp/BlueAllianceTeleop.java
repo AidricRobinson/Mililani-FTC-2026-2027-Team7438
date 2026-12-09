@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -18,6 +19,8 @@ import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualScoreCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualShootCommand;
 //import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualSpindexerCommand;
 import org.firstinspires.ftc.teamcode.Commands.TeleOp.Manual.ManualTransferCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightAlignCommand;
+import org.firstinspires.ftc.teamcode.Commands.Test.TestLimelightShootCommand;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Localization;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
@@ -76,6 +79,10 @@ public class BlueAllianceTeleop extends OpMode {
 //    private PivotCommand pivotCommand;
 //    private LimelightToggle limelightToggle;
 
+    private Limelight3A limelight;
+    private TestLimelightAlignCommand testLimelightAlignCommand;
+    private TestLimelightShootCommand testLimelightShootCommand;
+
     private final ElapsedTime elapsedTime = new ElapsedTime();
     private double lastTime;
     private double time;
@@ -95,7 +102,8 @@ public class BlueAllianceTeleop extends OpMode {
         pinpoint.setEncoderDirections(Constants.PinpointConstants.kPodXDirection,
                 Constants.PinpointConstants.kPodYDirection);
         try {
-            pinpoint.setPosition(Localization.getRobotPose());
+//            pinpoint.setPosition(Localization.getRobotPose());
+            pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
         }
         catch (NullPointerException n) {
             pinpoint.setPosition(new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 179.99));
@@ -137,6 +145,14 @@ public class BlueAllianceTeleop extends OpMode {
         manualScoreCommand = new ManualScoreCommand(transferSubsystem, shooterSubsystem, gamepad2);
         manualTransferCommand = new ManualTransferCommand(transferSubsystem, gamepad2);
 
+
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(60);
+        limelight.pipelineSwitch(1); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
+        limelight.start();
+
+        testLimelightAlignCommand = new TestLimelightAlignCommand(mecanumDriveSubsystem, limelight);
+        testLimelightShootCommand = new TestLimelightShootCommand(shooterSubsystem, transferSubsystem, limelight, gamepad2);
 
 //        limelightToggle = new LimelightToggle(shooterSubsystem, gamepad2);
 //        pinpoint.setPosition(Localization.getRobotPose());
@@ -194,9 +210,11 @@ public class BlueAllianceTeleop extends OpMode {
         //////////////////////////////////////////////
         manualIntakeCommand.operate();
         manualShootCommand.operate();
-        manualScoreCommand.operate(telemetry);
+//        manualScoreCommand.operate(telemetry);
         manualTransferCommand.operate();
 
+        testLimelightAlignCommand.operate(gamepad1, telemetry);
+        testLimelightShootCommand.operate(telemetry);
 
         //////////////////////////////////////////////
         //           SUBSYSTEM SECTION              //
