@@ -130,16 +130,24 @@ public class MecanumDriveSubsystem {
            requestRightBack(rb * 0.4);
        }
        else if (gamepad.left_trigger_pressed || gamepad.left_bumper) {
-           requestLeftFront(lf * 0.75);
-           requestLeftBack(lb * 0.75);
-           requestRightFront(rf * 0.75);
-           requestRightBack(rb * 0.75);
+           requestLeftFront(lf * 0.85);
+           requestLeftBack(lb * 0.85);
+           requestRightFront(rf * 0.85);
+           requestRightBack(rb * 0.85);
        }
        else {
            requestLeftFront(lf);
            requestLeftBack(lb);
            requestRightFront(rf);
            requestRightBack(rb);
+       }
+       if (gamepad.dpad_right) {
+           if (alliance.equals(Constants.PinpointConstants.redAlliance)) {
+               pinpointLocalizer.setHeading(0);
+           }
+           else {
+               pinpointLocalizer.setHeading(179.99);
+           }
        }
 
        //Robot oriented - retired and is no longer needed

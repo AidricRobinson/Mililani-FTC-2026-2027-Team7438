@@ -19,10 +19,11 @@ public class AutoMoveRight {
     public void operate(double seconds) {
         double start = elapsedTime.seconds();
         while(linearOpMode.opModeIsActive() && elapsedTime.seconds() < start + seconds) {
-            mecanumDriveSubsystem.setLeftFrontPower(+.25);
-            mecanumDriveSubsystem.setLeftBackPower(-.25);
-            mecanumDriveSubsystem.setRightFrontPower(-.25);
-            mecanumDriveSubsystem.setRightBackPower(+.25);
+            mecanumDriveSubsystem.setLeftFrontPower(-.4);
+            mecanumDriveSubsystem.setLeftBackPower(.4);
+            mecanumDriveSubsystem.setRightFrontPower(.4);
+            mecanumDriveSubsystem.setRightBackPower(-.4
+            );
         }
         mecanumDriveSubsystem.shutdown();
     }

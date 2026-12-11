@@ -33,14 +33,14 @@ public class AutonomousShoot {
     public void operate(double shooterRPM) {
         double startTime = elapsedTime.seconds();
         shooterPID.createSetPoint(shooterRPM);
-        while (linearOpMode.opModeIsActive() && elapsedTime.seconds() <= startTime + 5) {
+        while (linearOpMode.opModeIsActive() && elapsedTime.seconds() <= startTime + 6) {
             shooterPID.setProcessVariable(shooterSubsystem.getRPM());
             shooterSubsystem.setPower(shooterPID.getOutput());
 
-            if (Math.abs(shooterPID.getError()) <= 50) {
+            if (Math.abs(shooterPID.getError()) <= 75) {
                 transferSubsystem.setBottomHarvesterPower(1);
                 transferSubsystem.setTopHarvesterPower(1);
-                intakeSubsystem.setIntakePower(.6);
+                intakeSubsystem.setIntakePower(.75);
             }
         }
         shooterSubsystem.shutdown();

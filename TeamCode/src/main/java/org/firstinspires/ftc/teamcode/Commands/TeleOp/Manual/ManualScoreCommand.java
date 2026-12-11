@@ -27,15 +27,15 @@ public class ManualScoreCommand {
     public void operate(Telemetry telemetry) {
         pidController.createSetPoint(1700);
         pidController.setProcessVariable(shooterSubsystem.getRPM());
-        if (gamepad.left_trigger > 0.2) {
+        if (gamepad.y) {
 
             shooterSubsystem.requestPower(pidController.getOutput());
 //            shooterSubsystem.requestPower(.2);
         }
-        if (gamepad.left_bumper) {
-            transferSubsystem.requestBottomHarvester(1);
-            transferSubsystem.requestTopHarvester(1);
-        }
+//        if (gamepad.left_bumper) {
+//            transferSubsystem.requestBottomHarvester(1);
+//            transferSubsystem.requestTopHarvester(1);
+//        }
 
 //        telemetry.addData("SetPoint: ", 1600);
 //        telemetry.addData("RPM: ", shooterSubsystem.getRPM());

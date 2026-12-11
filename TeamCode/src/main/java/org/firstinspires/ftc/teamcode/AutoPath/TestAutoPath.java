@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.AutoPath;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoMoveLeft;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoTurn;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutonomousShoot;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.LimelightWait;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
@@ -30,6 +32,9 @@ public class TestAutoPath extends LinearOpMode {
     private ElapsedTime elapsedTime;
 
     private AutonomousShoot autonomousShoot;
+
+    private Limelight3A limelight;
+    private LimelightWait limelightWait;
 
 
 
@@ -54,11 +59,21 @@ public class TestAutoPath extends LinearOpMode {
 
         autoTurn = new AutoTurn(mecanumDriveSubsystem, pinpointLocalizer, this);
 
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(60);
+        limelight.pipelineSwitch(0); //You configure the pipeline in the http://limelight.local:5801/, make sure to press the button on top middle screen, change ID filter
+        limelight.start();
+
+        limelightWait = new LimelightWait(limelight);
+
         autonomousShoot = new AutonomousShoot(this, shooterSubsystem, transferSubsystem, intakeSubsystem, elapsedTime);
         waitForStart();
+        limelightWait.operate();
         elapsedTime.startTime();
         autoTurn.operate(90);
         autonomousShoot.operate(1700);
+
+
 
 
         mecanumDriveSubsystem.shutdown();

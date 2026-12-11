@@ -38,6 +38,7 @@ public class RedScoreAndPark extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        elapsedTime = new ElapsedTime();
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
         pinpoint.setEncoderResolution(Constants.PinpointConstants.kEncoderResolution, DistanceUnit.MM);
         pinpoint.setOffsets(Constants.PinpointConstants.kPodXOffset,
@@ -65,12 +66,13 @@ public class RedScoreAndPark extends LinearOpMode {
 
         waitForStart();
         elapsedTime.startTime();
-        autonomousShoot.operate(1800);
+        autonomousShoot.operate(1650);
         shooterSubsystem.shutdown();
         transferSubsystem.shutdown();
-        autoMoveLeft.operate(3);
+        intakeSubsystem.shutdown();
+        autoMoveLeft.operate(2.5);
         autoTurn.operate(0);
-        autoMoveLeft.operate(30);
+        autoMoveLeft.operate(4.75);
 
 
 
