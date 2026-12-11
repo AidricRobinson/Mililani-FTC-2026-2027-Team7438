@@ -191,7 +191,7 @@ public class RedAllianceTeleop extends OpMode {
         //           SECONDARY SECTION              //
         //////////////////////////////////////////////
         manualIntakeCommand.operate();
-//        manualScoreCommand.operate(telemetry);
+        manualScoreCommand.operate(telemetry);
         manualShootCommand.operate();
         manualTransferCommand.operate();
 

@@ -10,8 +10,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 public class Constants {
     public static class PinpointConstants {
 
-        public static final double kPodXOffset = -8.0937; // in inches
-        public static final double kPodYOffset = -6.46875; // in inches
+        public static final double kPodXOffset = -3.817; // in inches
+        public static final double kPodYOffset = 0; // in inches
         public static final GoBildaPinpointDriver.EncoderDirection kPodXDirection = GoBildaPinpointDriver.EncoderDirection.FORWARD;
         public static final GoBildaPinpointDriver.EncoderDirection kPodYDirection = GoBildaPinpointDriver.EncoderDirection.REVERSED;
 
