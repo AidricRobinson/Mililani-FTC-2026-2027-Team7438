@@ -17,7 +17,7 @@ public class AutoIntake {
     }
 
     public void operate() {
-        if (gamepad.left_trigger_pressed || gamepad.left_bumper) {
+        if (gamepad.left_trigger_pressed) {
             intakeSubsystem.requestPower(0.75);
 
             transferSubsystem.requestBottomHarvester(1);
@@ -27,6 +27,9 @@ public class AutoIntake {
             else {
                 transferSubsystem.requestTopHarvester(.75);
             }
+        }
+        else if (gamepad.left_bumper) {
+            intakeSubsystem.requestPower(-.5);
         }
         else if (gamepad.a) {
             intakeSubsystem.requestPower(.75);

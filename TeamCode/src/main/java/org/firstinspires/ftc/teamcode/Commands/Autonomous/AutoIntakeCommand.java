@@ -18,28 +18,16 @@ public class AutoIntakeCommand {
         this.transferSubsystem = transferSubsystem;
     }
 
-    public void start(double power, double durationSeconds) {
-        this.power = power;
-        this.durationSeconds = durationSeconds;
-        timer.reset();
-        running = true;
-    }
-
-    /** Call every loop. Returns true when finished (or if not running). */
-    public boolean update() {
-        if (!running) return true;
-        if (timer.seconds() >= durationSeconds) {
-            shutdown();
-            return true;
-        }
-        intakeSubsystem.setIntakePower(power);
+    public void operate() {
+        intakeSubsystem.setIntakePower(.7);
         transferSubsystem.setBottomHarvesterPower(1);
-//        if (!transferSubsystem.beamBroken()) {
-            transferSubsystem.setTopHarvesterPower(0.5);
-//        }
-        return false;
+        if (!transferSubsystem.isBeamBroken()) {
+            transferSubsystem.setTopHarvesterPower(1);
+        }
+        else {
+            transferSubsystem.setTopHarvesterPower(0);
+        }
     }
-
     public void shutdown() {
         running = false;
         intakeSubsystem.shutdown();

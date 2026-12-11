@@ -23,7 +23,7 @@ public class AutoMove {
         this.pinpointLocalizer = pinpointLocalizer;
     }
 
-    public void operate(Pose2D newPose) {
+    public void operate(Pose2D newPose, AutoIntakeCommand autoIntakeCommand, boolean intaking) {
         pinpointLocalizer.update();
         double yError = newPose.getY(DistanceUnit.INCH) - pinpointLocalizer.getY();
         double xError = newPose.getX(DistanceUnit.INCH) - pinpointLocalizer.getX();
@@ -48,7 +48,12 @@ public class AutoMove {
             mecanumDriveSubsystem.setLeftBackPower((rotY - rotX) / denominator);
             mecanumDriveSubsystem.setRightFrontPower((rotY - rotX) / denominator);
             mecanumDriveSubsystem.setRightBackPower((rotY + rotX) / denominator);
+
+            if (intaking) {
+                autoIntakeCommand.operate();
+            }
         }
+        autoIntakeCommand.shutdown();
         mecanumDriveSubsystem.shutdown();
     }
 

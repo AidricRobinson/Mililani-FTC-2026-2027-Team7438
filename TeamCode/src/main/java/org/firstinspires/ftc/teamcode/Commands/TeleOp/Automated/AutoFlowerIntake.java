@@ -20,18 +20,18 @@ public class AutoFlowerIntake {
     }
 
     public void operate() {
-        if (gamepad.left_bumper) {
-//            intakeSubsystem.requestPower(0.75);
-//            transferSubsystem.requestBottomHarvester(1);
-            pivotSubsystem.setPivotDown();
-//
-////            if (!transferSubsystem.beamBroken()) {
-//                transferSubsystem.requestTopHarvester(.4);
-////            }
-        }
-        else{
-            pivotSubsystem.setPivotUp();
-        }
+//        if (gamepad.left_bumper) {
+////            intakeSubsystem.requestPower(0.75);
+////            transferSubsystem.requestBottomHarvester(1);
+//            pivotSubsystem.setPivotDown();
+////
+//////            if (!transferSubsystem.beamBroken()) {
+////                transferSubsystem.requestTopHarvester(.4);
+//////            }
+//        }
+//        else{
+//            pivotSubsystem.setPivotUp();
+//        }
     }
     public void shutdown() {
         intakeSubsystem.shutdown();
