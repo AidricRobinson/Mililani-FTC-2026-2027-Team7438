@@ -22,18 +22,22 @@ public class AutoTurn {
     }
     public void operate(double targetRotation) {
         error = Localization.getAngleError(targetRotation, pinpointLocalizer.getHeading());
+        double x = pinpointLocalizer.getX();
+        double y = pinpointLocalizer.getY();
         while (error >= .5 && linearOpMode.opModeIsActive()) {
             double output = 0;
             pinpointLocalizer.update();
             error = Localization.getAngleError(targetRotation, pinpointLocalizer.getHeading());
             output = kP * error + Math.copySign(kFF, error);
 
-            mecanumDriveSubsystem.setRightFrontPower(output);
-            mecanumDriveSubsystem.setRightBackPower(output);
-            mecanumDriveSubsystem.setLeftFrontPower(-output);
-            mecanumDriveSubsystem.setLeftBackPower(-output);
+            mecanumDriveSubsystem.setRightFrontPower(-output);
+            mecanumDriveSubsystem.setRightBackPower(-output);
+            mecanumDriveSubsystem.setLeftFrontPower(+output);
+            mecanumDriveSubsystem.setLeftBackPower(+output);
         }
         mecanumDriveSubsystem.shutdown();
+        pinpointLocalizer.setPosX(x);
+        pinpointLocalizer.setPosY(y);
     }
     public void shutdown() {
         mecanumDriveSubsystem.shutdown();

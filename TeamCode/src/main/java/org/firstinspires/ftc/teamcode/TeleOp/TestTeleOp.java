@@ -152,18 +152,21 @@ public class TestTeleOp extends OpMode {
 //        transferSubsystem.update();
 //        shooterSubsystem.update();
 //        intakeSubsystem.update();
-        testLimelightAlignCommand.operate(gamepad1, telemetry);
-        testLimelightShootCommand.operate(telemetry);
+//        testLimelightAlignCommand.operate(gamepad1, telemetry);
+//        testLimelightShootCommand.operate(telemetry);
         mecanumDriveSubsystem.update();
 
-        autoIntake.operate();
+//        autoIntake.operate();
 
         shooterSubsystem.update();
         transferSubsystem.update();
         intakeSubsystem.update();
 
 //        telemetry.addData("AAAAAAAAAAAAAAAA: ", pinpointLocalizer.getHeading());
-
+        pinpointLocalizer.update();
+        telemetry.addData("X: ", pinpointLocalizer.getX());
+        telemetry.addData("Y: ", pinpointLocalizer.getY());
+        telemetry.addData("HEADING: ", pinpointLocalizer.getHeading());
         telemetry.update();
     }
     public void stop(){

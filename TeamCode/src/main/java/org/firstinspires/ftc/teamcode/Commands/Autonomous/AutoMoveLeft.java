@@ -20,8 +20,8 @@ public class AutoMoveLeft {
         double start = elapsedTime.seconds();
         double time = start + seconds;
         while(linearOpMode.opModeIsActive() && elapsedTime.seconds() < time) {
-            mecanumDriveSubsystem.setLeftFrontPower(.4);
-            mecanumDriveSubsystem.setLeftBackPower(-.4);
+            mecanumDriveSubsystem.setLeftFrontPower(-.4);
+            mecanumDriveSubsystem.setLeftBackPower(.4);
             mecanumDriveSubsystem.setRightFrontPower(-.4);
             mecanumDriveSubsystem.setRightBackPower(.4);
         }

@@ -9,7 +9,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoIntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoMoveLeft;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoPath;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoTurn;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutonomousShoot;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.LimelightWait;
@@ -35,6 +37,9 @@ public class TestAutoPath extends LinearOpMode {
 
     private Limelight3A limelight;
     private LimelightWait limelightWait;
+
+    private AutoIntakeCommand autoIntakeCommand;
+    private AutoPath autoPath;
 
 
 
@@ -67,11 +72,16 @@ public class TestAutoPath extends LinearOpMode {
         limelightWait = new LimelightWait(limelight);
 
         autonomousShoot = new AutonomousShoot(this, shooterSubsystem, transferSubsystem, intakeSubsystem, elapsedTime);
+
+        autoIntakeCommand = new AutoIntakeCommand(intakeSubsystem, transferSubsystem);
+        autoPath = new AutoPath(mecanumDriveSubsystem, pinpointLocalizer, this);
         waitForStart();
-        limelightWait.operate();
+//        limelightWait.operate();
         elapsedTime.startTime();
-        autoTurn.operate(90);
-        autonomousShoot.operate(1700);
+//        autoTurn.operate(90);
+//        autonomousShoot.operate(1700);
+        Pose2D newPose = new Pose2D(DistanceUnit.INCH, 24, 24, AngleUnit.DEGREES, 0);
+        autoPath.operate(newPose, autoIntakeCommand, false, telemetry);
 
 
 

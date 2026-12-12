@@ -37,10 +37,10 @@ public class TestLimelightAlignCommand {
 
             double denominator = Math.max(1, Math.abs(mecanumDriveSubsystem.getRotY()) + Math.abs(mecanumDriveSubsystem.getRotX()) + Math.abs(output));
 
-            mecanumDriveSubsystem.requestLeftFront((mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() + output)/denominator);
-            mecanumDriveSubsystem.requestLeftBack((mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() + output)/denominator);
-            mecanumDriveSubsystem.requestRightFront((mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() - output)/denominator);
-            mecanumDriveSubsystem.requestRightBack((mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() - output)/denominator);
+            mecanumDriveSubsystem.requestLeftFront((mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() - output)/denominator);
+            mecanumDriveSubsystem.requestLeftBack((mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() - output)/denominator);
+            mecanumDriveSubsystem.requestRightFront((mecanumDriveSubsystem.getRotY() + mecanumDriveSubsystem.getRotX() + output)/denominator);
+            mecanumDriveSubsystem.requestRightBack((mecanumDriveSubsystem.getRotY() - mecanumDriveSubsystem.getRotX() + output)/denominator);
             //Renewing the tx
             result = limelight.getLatestResult();
             if (result != null && result.isValid()) {
