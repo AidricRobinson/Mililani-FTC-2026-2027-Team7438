@@ -16,10 +16,10 @@ public class AutoPath {
     private PinpointLocalizer pinpointLocalizer;
 
     private static final double movekp = .025; // .025
-    private static final double movekff = 0.175; // .
+    private static final double movekff = 0.15; // .
 
-    private static final double strafekp = 0.04; // ?
-    private static final double strafekff = 0.225; // .25
+//    private static final double strafekp = 0.04; // ?
+//    private static final double strafekff = 0.225; // .25
 
     private static final double turnkp = 0.01; // .01
     private static final double turnkff = 0.08; // .08
@@ -52,14 +52,13 @@ public class AutoPath {
             telemetry.addData("Heading Error: ", rError);
 
             if (Math.abs(xError) >= 0.5) {
-                xOutput = strafekp * xError + Math.copySign(strafekff, xError);
+                xOutput = movekp * xError + Math.copySign(movekff, xError);
             }
             else {
                 xOutput = 0;
             }
             if (Math.abs(yError) >= 0.5) {
                 yOutput = movekp * yError + Math.copySign(movekff, yError);
-                yOutput = -yOutput;
             }
             else {
                 yOutput = 0;
@@ -75,19 +74,15 @@ public class AutoPath {
             telemetry.addData("Y output: ", yOutput);
             telemetry.addData("R output: ", rOutput);
 
-
-
-
-
             double botHeading = pinpointLocalizer.getHeading();
             double rotX = xOutput * Math.cos(Math.toRadians(botHeading)) - yOutput * Math.sin(Math.toRadians(botHeading));
             double rotY = xOutput * Math.sin(Math.toRadians(botHeading)) + yOutput * Math.cos(Math.toRadians(botHeading));
-            double denominator = Math.max(Math.abs(yOutput) + Math.abs(xOutput) + Math.abs(rOutput), 1);
+            double denominator = Math.max(Math.abs(rotX) + Math.abs(rotY) + Math.abs(rOutput), 1);
 
-            double lf = rotY + rotX + rOutput;
-            double lb = rotY - rotX + rOutput;
-            double rf = rotY + rotX - rOutput;
-            double rb = rotY - rotX - rOutput;
+            double lf = rotY + rotX - rOutput;
+            double lb = rotY - rotX - rOutput;
+            double rf = rotY + rotX + rOutput;
+            double rb = rotY - rotX + rOutput;
             mecanumDriveSubsystem.setLeftFrontPower(lf/ denominator);
             mecanumDriveSubsystem.setLeftBackPower(lb / denominator);
             mecanumDriveSubsystem.setRightFrontPower(rf / denominator);

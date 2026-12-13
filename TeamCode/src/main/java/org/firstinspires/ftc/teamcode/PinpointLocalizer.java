@@ -36,11 +36,11 @@ public class PinpointLocalizer {
     }
 
     public double getY() {
-        return pinpoint.getPosition().getX(DistanceUnit.INCH);
+        return pinpoint.getPosition().getY(DistanceUnit.INCH);
     }
 
     public double getX() {
-        return pinpoint.getPosition().getY(DistanceUnit.INCH);
+        return pinpoint.getPosition().getX(DistanceUnit.INCH);
     }
 
     public double getHeading() {
@@ -51,11 +51,11 @@ public class PinpointLocalizer {
     }
 
     public double getVelocityY() {
-        return pinpoint.getVelX(DistanceUnit.INCH);
+        return pinpoint.getVelY(DistanceUnit.INCH);
     }
 
     public double getVelocityX() {
-        return pinpoint.getVelY(DistanceUnit.INCH);
+        return pinpoint.getVelX(DistanceUnit.INCH);
     }
     public double getFieldYVelocity() {
         return getVelocityY() * Math.cos(Math.toRadians(getHeading())) - getVelocityX()*Math.sin(Math.toRadians(getHeading()));

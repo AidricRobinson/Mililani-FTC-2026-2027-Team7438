@@ -84,13 +84,13 @@ public class TestAutoPath extends LinearOpMode {
         encoderStrafeCommand = new EncoderStrafeCommand(mecanumDriveSubsystem, pinpointLocalizer, this, telemetry, elapsedTime);
         waitForStart();
 //        encoderDriveCommand.operate(12, "FORWARD");
-        encoderStrafeCommand.operate(24, "RIGHT", new AutoIntakeCommand(intakeSubsystem, transferSubsystem), false);
+//        encoderStrafeCommand.operate(24, "RIGHT", new AutoIntakeCommand(intakeSubsystem, transferSubsystem), false);
 //        limelightWait.operate();
 //        elapsedTime.startTime();
 //        autoTurn.operate(-90);
 ////        autonomousShoot.operate(1700);
-//        Pose2D newPose = new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0);
-//        autoPath.operate(newPose, autoIntakeCommand, false, telemetry);
+        Pose2D newPose = new Pose2D(DistanceUnit.INCH, 24, 24, AngleUnit.DEGREES, 180);
+        autoPath.operate(newPose, autoIntakeCommand, false, telemetry);
 //        autoTurn.operate(90);
 
 
