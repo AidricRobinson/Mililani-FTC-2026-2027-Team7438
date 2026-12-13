@@ -56,6 +56,7 @@ public class TransferSubsystem {
     }
     public void shutdown(){
         topHarvester.setPower(0);
+        setBottomHarvesterPower(0);
         leftServo.setPower(0);
     }
 

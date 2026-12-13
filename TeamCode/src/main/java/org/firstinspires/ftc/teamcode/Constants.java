@@ -62,7 +62,11 @@ public class Constants {
         public static final SpeedPIDController kStoragePID = new SpeedPIDController(0, 0);
     }
     public static class EncoderConstants{
-
+        public static final double kCOUNTS_PER_ROTATION = 28;
+        public static final double kGEAR_DRIVE_REDUCTION = 20;//idk
+        public static final double kWHEEL_DIAMETER = 4.094;
+        public static final double kWHEEL_CIRCUMFERENCE = kWHEEL_DIAMETER * Math.PI;
+        public static final double kCOUNTS_PER_INCH = (kCOUNTS_PER_ROTATION * kGEAR_DRIVE_REDUCTION) / kWHEEL_CIRCUMFERENCE;
     }
     public static class AprilTagConstants {
 

@@ -34,7 +34,7 @@ public class PIDController {
 
 
 
-        double output = kP * error + Math.copySign(kFF, kP);
+        double output = kP * error + Math.copySign(kFF, error);
         return clamp(output, outputMin, outputMax);
     }
 

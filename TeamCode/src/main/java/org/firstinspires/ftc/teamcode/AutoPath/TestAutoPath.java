@@ -14,6 +14,8 @@ import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoMoveLeft;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoPath;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutoTurn;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.AutonomousShoot;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.Encoder.EncoderDriveCommand;
+import org.firstinspires.ftc.teamcode.Commands.Autonomous.Encoder.EncoderStrafeCommand;
 import org.firstinspires.ftc.teamcode.Commands.Autonomous.LimelightWait;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
@@ -32,6 +34,8 @@ public class TestAutoPath extends LinearOpMode {
     private AutoTurn autoTurn;
     private GoBildaPinpointDriver pinpoint;
     private ElapsedTime elapsedTime;
+    private EncoderDriveCommand encoderDriveCommand;
+    private EncoderStrafeCommand encoderStrafeCommand;
 
     private AutonomousShoot autonomousShoot;
 
@@ -75,13 +79,20 @@ public class TestAutoPath extends LinearOpMode {
 
         autoIntakeCommand = new AutoIntakeCommand(intakeSubsystem, transferSubsystem);
         autoPath = new AutoPath(mecanumDriveSubsystem, pinpointLocalizer, this);
+
+        encoderDriveCommand = new EncoderDriveCommand(mecanumDriveSubsystem, pinpointLocalizer, this, telemetry, elapsedTime);
+        encoderStrafeCommand = new EncoderStrafeCommand(mecanumDriveSubsystem, pinpointLocalizer, this, telemetry, elapsedTime);
         waitForStart();
+//        encoderDriveCommand.operate(12, "FORWARD");
+        encoderStrafeCommand.operate(24, "RIGHT", new AutoIntakeCommand(intakeSubsystem, transferSubsystem), false);
 //        limelightWait.operate();
-        elapsedTime.startTime();
+//        elapsedTime.startTime();
+//        autoTurn.operate(-90);
+////        autonomousShoot.operate(1700);
+//        Pose2D newPose = new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0);
+//        autoPath.operate(newPose, autoIntakeCommand, false, telemetry);
 //        autoTurn.operate(90);
-//        autonomousShoot.operate(1700);
-        Pose2D newPose = new Pose2D(DistanceUnit.INCH, 24, 24, AngleUnit.DEGREES, 0);
-        autoPath.operate(newPose, autoIntakeCommand, false, telemetry);
+
 
 
 

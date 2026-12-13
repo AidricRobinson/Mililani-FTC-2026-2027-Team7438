@@ -129,12 +129,6 @@ public class MecanumDriveSubsystem {
            requestRightFront(rf * 0.4);
            requestRightBack(rb * 0.4);
        }
-       else if (gamepad.left_trigger_pressed || gamepad.left_bumper) {
-           requestLeftFront(lf * 0.85);
-           requestLeftBack(lb * 0.85);
-           requestRightFront(rf * 0.85);
-           requestRightBack(rb * 0.85);
-       }
        else {
            requestLeftFront(lf);
            requestLeftBack(lb);
